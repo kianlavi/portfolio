@@ -9,3 +9,6 @@ dist/
 .vscode/
 .idea/
 *.swp
+
+# raw inbox — videos get copied into public/inbox/ for serving
+_inbox/

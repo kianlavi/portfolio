@@ -1,0 +1,360 @@
+---
+import StyleNav from '../components/StyleNav.astro';
+
+type Clip = { src: string; caption?: string };
+type Group = {
+  slug: string;
+  title: string;
+  kicker?: string;
+  year: string;
+  role?: string;
+  description: string;
+  clips: Clip[];
+};
+
+const groups: Group[] = [
+  {
+    slug: 'ptwa',
+    title: 'Profile to WhatsApp',
+    kicker: 'Meta · Business Messaging',
+    year: '2025',
+    role: 'Product Designer',
+    description:
+      'A new entry point that lets people start a WhatsApp chat from any Meta profile. The work spanned the current state audit and a launch surface — a rainbow banner — that pushed adoption past goal.',
+    clips: [
+      { src: 'ptwa - current experience.mov', caption: 'Current experience — diagnosing the gaps.' },
+      { src: 'ptwa - rainbow banner.mov', caption: 'Rainbow banner — the launch entry point.' },
+    ],
+  },
+  {
+    slug: 'ig-to-wa',
+    title: 'Instagram → WhatsApp',
+    kicker: 'Meta · Cross-app messaging',
+    year: '2025',
+    role: 'Product Designer',
+    description:
+      'Designing the bridge between an Instagram conversation and a WhatsApp follow-up. Iterations covered the XMA → summary → message-send arc on iOS, and a v2 pass on Android.',
+    clips: [
+      { src: 'ig → wa - draft 2.1 xma → summary.mov', caption: 'Draft 2.1 — XMA into summary.' },
+      { src: 'ig → wa - 2.2 summary → message send.mov', caption: 'Draft 2.2 — summary into message send.' },
+      { src: 'ig → wa, v2 android.mov', caption: 'V2 — Android pass.' },
+    ],
+  },
+  {
+    slug: '3pd',
+    title: 'Third-party data sharing',
+    kicker: 'Meta · Privacy & Ads',
+    year: '2025',
+    role: 'Product Designer',
+    description:
+      'A unified surface for explaining and controlling what gets shared with advertisers — across the data sharing modal, iOS, and the PC web flow.',
+    clips: [
+      { src: '3pd - ads data sharing modal.mp4', caption: 'Ads data sharing modal.' },
+      { src: '3pd - ios.mp4', caption: 'iOS flow.' },
+      { src: '3pd - pc.mp4', caption: 'Web (PC) flow.' },
+    ],
+  },
+  {
+    slug: 'bcf',
+    title: 'Business Chats Feature',
+    kicker: 'Meta · Business Messaging',
+    year: '2025',
+    role: 'Product Designer',
+    description:
+      'Bringing the feature into the chat surface itself. The Android pass and the entry from an existing chat thread.',
+    clips: [
+      { src: 'bcf - android.mov', caption: 'Android.' },
+      { src: 'bcf - from chats.mov', caption: 'From chats.' },
+    ],
+  },
+];
+
+const enc = (name: string) => encodeURIComponent(name);
+const portrait = '/inbox/' + enc('about me.jpeg');
+---
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://rsms.me/" />
+    <link rel="stylesheet" href="https://rsms.me/inter/inter.css" />
+    <title>Kian Lavi — Product Designer</title>
+  </head>
+  <body>
+    <header class="top">
+      <a class="top__brand" href="/studio">Kian Lavi</a>
+      <nav class="top__nav">
+        {groups.map((g) => (
+          <a href={`#${g.slug}`}>{g.title}</a>
+        ))}
+        <a href="mailto:kianlavi@protonmail.com" class="top__contact">Email</a>
+      </nav>
+    </header>
+
+    <section class="intro">
+      <div class="intro__copy">
+        <h1 class="intro__title">
+          Product designer at <em>Meta</em>, working on Business&nbsp;Messaging.
+        </h1>
+        <p class="intro__body">
+          I lead design for Click-to-WhatsApp discovery — across Profiles,
+          Ads Manager, Integrity, and the Instagram → WhatsApp bridge.
+          Below is a small selection of recent work, mostly mobile prototypes.
+        </p>
+        <p class="intro__meta">
+          Brooklyn · Previously Apple, Square · <a href="mailto:kianlavi@protonmail.com">kianlavi@protonmail.com</a>
+        </p>
+      </div>
+      <figure class="intro__portrait">
+        <img src={portrait} alt="Kian Lavi" />
+      </figure>
+    </section>
+
+    {groups.map((g) => (
+      <section class="proj" id={g.slug}>
+        <header class="proj__head">
+          <div class="proj__lede">
+            <span class="proj__kicker">{g.kicker}</span>
+            <h2 class="proj__title">{g.title}</h2>
+          </div>
+          <div class="proj__side">
+            <span>{g.year}</span>
+            {g.role && <span>{g.role}</span>}
+          </div>
+        </header>
+
+        <p class="proj__desc">{g.description}</p>
+
+        <div class="proj__grid" data-count={g.clips.length}>
+          {g.clips.map((c) => (
+            <figure class="clip">
+              <div class="clip__frame">
+                <video
+                  src={`/inbox/${enc(c.src)}`}
+                  autoplay
+                  muted
+                  loop
+                  playsinline
+                  preload="metadata"
+                ></video>
+              </div>
+              {c.caption && <figcaption class="clip__cap">{c.caption}</figcaption>}
+            </figure>
+          ))}
+        </div>
+      </section>
+    ))}
+
+    <footer class="bottom">
+      <div>
+        <p>Reach out — <a href="mailto:kianlavi@protonmail.com">kianlavi@protonmail.com</a></p>
+        <p class="bottom__sub">© {new Date().getFullYear()} Kian Lavi. Set in Inter.</p>
+      </div>
+    </footer>
+
+    <StyleNav current="studio" />
+
+    <style>
+      :root {
+        --bg: #fafaf7;
+        --ink: #111111;
+        --ink-soft: #555555;
+        --ink-mute: #8a8a86;
+        --rule: #e5e3dd;
+        --accent: #111111;
+        --frame: #f0eee8;
+        --max: 1180px;
+        --pad: clamp(20px, 4vw, 48px);
+      }
+
+      html, body {
+        background: var(--bg);
+        color: var(--ink);
+        font-family: 'Inter', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+        font-feature-settings: 'cv11', 'ss01', 'ss03';
+        -webkit-font-smoothing: antialiased;
+        font-size: 16px;
+        line-height: 1.55;
+      }
+
+      a { color: inherit; text-decoration: none; }
+      a:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+      em { font-style: normal; font-weight: 500; }
+
+      /* Top bar */
+      .top {
+        position: sticky; top: 0; z-index: 50;
+        background: color-mix(in srgb, var(--bg) 92%, transparent);
+        backdrop-filter: saturate(160%) blur(14px);
+        -webkit-backdrop-filter: saturate(160%) blur(14px);
+        border-bottom: 1px solid var(--rule);
+        padding: 14px var(--pad);
+        display: flex; align-items: center; justify-content: space-between;
+        gap: 32px;
+      }
+      .top__brand {
+        font-weight: 600;
+        font-size: 15px;
+        letter-spacing: -0.005em;
+      }
+      .top__nav {
+        display: flex; gap: 22px;
+        font-size: 13px;
+        color: var(--ink-soft);
+      }
+      .top__nav a:hover { color: var(--ink); text-decoration: none; }
+      .top__contact { color: var(--ink) !important; font-weight: 500; }
+
+      /* Intro */
+      .intro {
+        max-width: var(--max);
+        margin: 0 auto;
+        padding: clamp(40px, 7vh, 72px) var(--pad) clamp(36px, 6vh, 64px);
+        display: grid;
+        grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+        gap: clamp(28px, 5vw, 56px);
+        align-items: end;
+      }
+      .intro__title {
+        font-size: clamp(26px, 3.2vw, 40px);
+        font-weight: 500;
+        line-height: 1.12;
+        letter-spacing: -0.02em;
+        margin: 0 0 20px;
+        max-width: 22ch;
+      }
+      .intro__body {
+        font-size: clamp(15px, 1.1vw, 16px);
+        line-height: 1.55;
+        color: var(--ink-soft);
+        max-width: 50ch;
+        margin: 0 0 18px;
+      }
+      .intro__meta {
+        font-size: 14px;
+        color: var(--ink-mute);
+        margin: 0;
+      }
+      .intro__meta a { color: var(--ink-soft); }
+      .intro__portrait {
+        margin: 0;
+        aspect-ratio: 4 / 5;
+        background: var(--frame);
+        overflow: hidden;
+        border-radius: 4px;
+        max-width: 260px;
+        justify-self: end;
+        width: 100%;
+      }
+      .intro__portrait img {
+        width: 100%; height: 100%; object-fit: cover; display: block;
+      }
+
+      /* Project section */
+      .proj {
+        max-width: var(--max);
+        margin: 0 auto;
+        padding: clamp(36px, 6vh, 64px) var(--pad);
+        border-top: 1px solid var(--rule);
+      }
+      .proj__head {
+        display: flex; align-items: baseline; justify-content: space-between;
+        gap: 24px;
+        margin-bottom: 10px;
+      }
+      .proj__lede { display: flex; flex-direction: column; gap: 4px; }
+      .proj__kicker {
+        font-size: 11px;
+        text-transform: uppercase;
+        letter-spacing: 0.12em;
+        color: var(--ink-mute);
+        font-weight: 500;
+      }
+      .proj__title {
+        font-size: clamp(20px, 2vw, 26px);
+        font-weight: 500;
+        letter-spacing: -0.015em;
+        line-height: 1.15;
+        margin: 0;
+      }
+      .proj__side {
+        display: flex; gap: 16px;
+        font-size: 12px;
+        color: var(--ink-mute);
+        font-variant-numeric: tabular-nums;
+        white-space: nowrap;
+      }
+      .proj__desc {
+        font-size: clamp(14px, 1vw, 15px);
+        color: var(--ink-soft);
+        max-width: 60ch;
+        margin: 0 0 28px;
+      }
+
+      /* Clip grid — videos render at native ratio, capped in height */
+      .proj__grid {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: flex-start;
+        gap: clamp(14px, 1.6vw, 24px);
+      }
+      .clip {
+        margin: 0;
+        flex: 0 1 auto;
+        max-width: 100%;
+      }
+      .clip__frame {
+        background: var(--frame);
+        border-radius: 6px;
+        overflow: hidden;
+        display: block;
+        line-height: 0;
+      }
+      .clip__frame video {
+        display: block;
+        max-height: 56vh;
+        max-width: 100%;
+        width: auto;
+        height: auto;
+      }
+      .clip__cap {
+        margin-top: 10px;
+        font-size: 12px;
+        color: var(--ink-mute);
+        line-height: 1.4;
+        max-width: 32ch;
+      }
+
+      /* Footer */
+      .bottom {
+        max-width: var(--max);
+        margin: 0 auto;
+        padding: clamp(64px, 10vh, 120px) var(--pad) clamp(48px, 8vh, 96px);
+        border-top: 1px solid var(--rule);
+        font-size: 14px;
+        color: var(--ink-soft);
+      }
+      .bottom p { margin: 0 0 6px; }
+      .bottom a { color: var(--ink); font-weight: 500; }
+      .bottom__sub { color: var(--ink-mute); }
+
+      /* Responsive */
+      @media (max-width: 860px) {
+        .top__nav a:not(.top__contact) { display: none; }
+        .intro {
+          grid-template-columns: 1fr;
+          gap: 32px;
+          align-items: start;
+        }
+        .intro__portrait { max-width: 240px; justify-self: start; }
+      }
+      @media (max-width: 560px) {
+        .proj__head { flex-direction: column; align-items: flex-start; gap: 8px; }
+        .clip__frame video { max-height: 70vh; }
+      }
+    </style>
+  </body>
+</html>
