@@ -1,0 +1,12 @@
+{
+  "title": "CTWA Integrity",
+  "subtitle": "Downranking risky ads — and removing the 91% creation drop-off",
+  "company": "Meta",
+  "role": "Design Lead, Integrity workstream",
+  "year": "2025–26",
+  "tags": ["Product", "Integrity", "Web"],
+  "summary": "Designed Native Ads Creation on WhatsApp Web (shipped 3/2/26) which closed the largest unlinked-advertiser creation leak. V2 of downranking hit SS+ iRev with a 21% NBF reduction.",
+  "order": 3,
+  "cover": "cover.svg",
+  "media": []
+}

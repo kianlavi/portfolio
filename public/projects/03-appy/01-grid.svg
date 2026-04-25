@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000">
+  <rect width="1600" height="1000" fill="#FFF8E7"/>
+  <text x="80" y="120" font-family="Press Start 2P, monospace" font-size="48" fill="#9B72CF">★ APPY ★</text>
+  <text x="80" y="180" font-family="Press Start 2P, monospace" font-size="20" fill="#7BA7CF">a kawaii app showcase</text>
+  <g transform="translate(80, 240)">
+    <rect width="1440" height="2" fill="#9B72CF" opacity="0.3"/>
+  </g>
+</svg>

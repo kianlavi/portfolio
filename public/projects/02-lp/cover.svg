@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice">
+  <rect width="1600" height="1000" fill="#0A0A0A"/>
+  <g transform="translate(120, 200)" font-family="Georgia, serif">
+    <g transform="translate(0, 0)">
+      <rect width="320" height="380" rx="6" fill="#181818" stroke="#A57BC0" stroke-width="2" stroke-dasharray="6 4"/>
+      <rect x="20" y="20" width="280" height="200" rx="4" fill="#3A2A4A"/>
+      <circle cx="160" cy="120" r="40" fill="#A57BC0" opacity="0.6"/>
+      <text x="20" y="280" fill="#fff" font-size="20" font-weight="bold">BROOKLYN STEEL</text>
+      <text x="20" y="310" fill="#A57BC0" font-size="14">Brooklyn, NY</text>
+      <text x="20" y="350" fill="#A57BC0" font-size="12" font-weight="bold">3 SHOWS</text>
+    </g>
+    <g transform="translate(360, 0)">
+      <rect width="320" height="380" rx="6" fill="#181818" stroke="#7B96C0" stroke-width="2" stroke-dasharray="6 4"/>
+      <rect x="20" y="20" width="280" height="200" rx="4" fill="#2A3A4A"/>
+      <circle cx="160" cy="120" r="40" fill="#7B96C0" opacity="0.6"/>
+      <text x="20" y="280" fill="#fff" font-size="20" font-weight="bold">STATE THEATRE</text>
+      <text x="20" y="310" fill="#7B96C0" font-size="14">Portland, ME</text>
+      <text x="20" y="350" fill="#7B96C0" font-size="12" font-weight="bold">5 SHOWS</text>
+    </g>
+    <g transform="translate(720, 0)">
+      <rect width="320" height="380" rx="6" fill="#181818" stroke="#C0A57B" stroke-width="2" stroke-dasharray="6 4"/>
+      <rect x="20" y="20" width="280" height="200" rx="4" fill="#4A3A2A"/>
+      <circle cx="160" cy="120" r="40" fill="#C0A57B" opacity="0.6"/>
+      <text x="20" y="280" fill="#fff" font-size="20" font-weight="bold">9:30 CLUB</text>
+      <text x="20" y="310" fill="#C0A57B" font-size="14">Washington, DC</text>
+      <text x="20" y="350" fill="#C0A57B" font-size="12" font-weight="bold">2 SHOWS</text>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,14 @@
+{
+  "title": "Photography",
+  "subtitle": "Personal photo archive, hosted from Dropbox",
+  "company": "Personal",
+  "role": "Photographer & developer",
+  "year": "2024–present",
+  "tags": ["Web", "Photo", "Editorial"],
+  "summary": "A personal photography portfolio with motion-driven layouts and a custom Dropbox-backed image pipeline.",
+  "order": 4,
+  "cover": "cover.svg",
+  "media": [
+    { "src": "01-grid.svg", "caption": "Photo grid" }
+  ]
+}

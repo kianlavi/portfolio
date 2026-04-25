@@ -1,0 +1,79 @@
+---
+const { current } = Astro.props as { current: string };
+
+const styles = [
+  { slug: '/', name: 'Apple HIG', key: 'apple' },
+  { slug: '/magazine', name: 'Editorial', key: 'magazine' },
+  { slug: '/playful', name: 'Playful', key: 'playful' },
+  { slug: '/brutal', name: 'Brutalist', key: 'brutal' },
+  { slug: '/maximal', name: 'Maximal', key: 'maximal' },
+];
+---
+
+<nav class="style-nav" aria-label="Style switcher">
+  <span class="style-nav__label">Preview style →</span>
+  <ul>
+    {styles.map((s) => (
+      <li>
+        <a
+          href={s.slug}
+          class={current === s.key ? 'is-active' : ''}
+        >
+          {s.name}
+        </a>
+      </li>
+    ))}
+  </ul>
+</nav>
+
+<style>
+  .style-nav {
+    position: fixed;
+    bottom: 16px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 1000;
+    background: rgba(20, 20, 20, 0.92);
+    color: #fff;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-radius: 999px;
+    padding: 8px 14px 8px 18px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', system-ui, sans-serif;
+    font-size: 12px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+  }
+  .style-nav__label {
+    opacity: 0.55;
+    letter-spacing: 0.02em;
+  }
+  .style-nav ul {
+    display: flex;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    gap: 4px;
+  }
+  .style-nav a {
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 999px;
+    color: #fff;
+    text-decoration: none;
+    opacity: 0.7;
+    transition: opacity 0.15s, background 0.15s;
+  }
+  .style-nav a:hover {
+    opacity: 1;
+    background: rgba(255, 255, 255, 0.08);
+  }
+  .style-nav a.is-active {
+    opacity: 1;
+    background: #fff;
+    color: #0A0A0A;
+    font-weight: 600;
+  }
+</style>

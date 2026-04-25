@@ -1,0 +1,33 @@
+---
+import type { MediaItem } from '../lib/projects';
+
+const { item, eager = false } = Astro.props as { item: MediaItem; eager?: boolean };
+---
+
+{item.type === 'video' ? (
+  <video
+    src={item.src}
+    autoplay
+    loop
+    muted
+    playsinline
+    preload={eager ? 'auto' : 'metadata'}
+  />
+) : (
+  <img
+    src={item.src}
+    alt={item.alt ?? item.caption ?? ''}
+    loading={eager ? 'eager' : 'lazy'}
+    decoding="async"
+  />
+)}
+
+<style>
+  video,
+  img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+</style>

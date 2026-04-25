@@ -1,0 +1,284 @@
+---
+import '../styles/reset.css';
+import StyleNav from '../components/StyleNav.astro';
+import { getProjects } from '../lib/projects';
+
+const projects = getProjects();
+---
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&family=Instrument+Serif:ital@0;1&display=swap" />
+    <title>Kian Lavi — Maximal</title>
+  </head>
+  <body>
+    <div class="aurora">
+      <span class="orb orb--1"></span>
+      <span class="orb orb--2"></span>
+      <span class="orb orb--3"></span>
+    </div>
+
+    <header class="nav">
+      <span class="nav__name">Kian Lavi</span>
+      <span class="nav__status">
+        <span class="nav__dot"></span> Available — Spring 2026
+      </span>
+    </header>
+
+    <section class="hero">
+      <p class="hero__eyebrow">PRODUCT DESIGNER</p>
+      <h1 class="hero__title">
+        Building products<br />
+        people <em>actually</em><br />
+        return to.
+      </h1>
+      <p class="hero__sub">
+        Currently designing discovery for <strong>Meta's messaging surfaces</strong>.
+        Previously: photography, indie iOS apps, side projects worth the time.
+      </p>
+      <div class="hero__scroll">↓ work below</div>
+    </section>
+
+    <section class="reel">
+      {projects.map((p, i) => (
+        <article class="tile" style={`--i: ${i}`}>
+          <figure class="tile__art">
+            {p.cover && <img src={p.cover} alt={p.title} />}
+            <div class="tile__shimmer"></div>
+          </figure>
+          <div class="tile__overlay">
+            <p class="tile__index">{String(i + 1).padStart(2, '0')} / {String(projects.length).padStart(2, '0')}</p>
+            <h2 class="tile__title">{p.title}</h2>
+            <p class="tile__sub">{p.subtitle}</p>
+            <div class="tile__meta">
+              <span>{p.company}</span>
+              <span>·</span>
+              <span>{p.year}</span>
+              <span>·</span>
+              <span>{p.tags?.[0]}</span>
+            </div>
+          </div>
+        </article>
+      ))}
+    </section>
+
+    <footer class="foot">
+      <h2 class="foot__cta">
+        Let's <em>make</em> something.
+      </h2>
+      <p class="foot__email">kianlavi@protonmail.com</p>
+    </footer>
+
+    <StyleNav current="maximal" />
+  </body>
+</html>
+
+<style>
+  body {
+    background: #050507;
+    color: #F4F4F6;
+    font-family: 'Inter', sans-serif;
+    overflow-x: hidden;
+    position: relative;
+  }
+
+  .aurora {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    overflow: hidden;
+  }
+  .orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(120px);
+    opacity: 0.45;
+    animation: drift 30s ease-in-out infinite;
+  }
+  .orb--1 { width: 600px; height: 600px; background: #6B3DFF; top: -10%; left: -10%; }
+  .orb--2 { width: 500px; height: 500px; background: #00D9FF; top: 40%; right: -10%; animation-delay: -10s; }
+  .orb--3 { width: 400px; height: 400px; background: #FF3D88; bottom: 0; left: 30%; animation-delay: -20s; }
+  @keyframes drift {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    50% { transform: translate(60px, -40px) scale(1.1); }
+  }
+
+  .nav {
+    position: relative;
+    z-index: 5;
+    padding: 24px 32px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 13px;
+  }
+  .nav__name { font-weight: 600; letter-spacing: -0.01em; }
+  .nav__status {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: rgba(244, 244, 246, 0.6);
+  }
+  .nav__dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #00FF99;
+    box-shadow: 0 0 12px #00FF99;
+    animation: pulse 2s ease-in-out infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.4; }
+  }
+
+  .hero {
+    position: relative;
+    z-index: 5;
+    padding: 120px 5vw 160px;
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+  .hero__eyebrow {
+    font-size: 12px;
+    letter-spacing: 0.3em;
+    color: rgba(244, 244, 246, 0.5);
+    margin-bottom: 32px;
+  }
+  .hero__title {
+    font-size: clamp(56px, 11vw, 180px);
+    font-weight: 900;
+    line-height: 0.92;
+    letter-spacing: -0.045em;
+  }
+  .hero__title em {
+    font-family: 'Instrument Serif', serif;
+    font-style: italic;
+    font-weight: 400;
+    background: linear-gradient(120deg, #6B3DFF, #FF3D88, #00D9FF);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .hero__sub {
+    margin-top: 48px;
+    font-size: clamp(16px, 1.4vw, 22px);
+    line-height: 1.5;
+    max-width: 56ch;
+    color: rgba(244, 244, 246, 0.7);
+  }
+  .hero__sub strong { color: #F4F4F6; font-weight: 600; }
+  .hero__scroll {
+    margin-top: 80px;
+    font-size: 12px;
+    letter-spacing: 0.2em;
+    color: rgba(244, 244, 246, 0.4);
+  }
+
+  .reel {
+    position: relative;
+    z-index: 5;
+    display: grid;
+    gap: 24px;
+    padding: 0 5vw 120px;
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+  .tile {
+    position: relative;
+    border-radius: 32px;
+    overflow: hidden;
+    aspect-ratio: 16 / 9;
+    background: #111;
+    cursor: pointer;
+    transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  .tile:hover { transform: scale(1.01); }
+  .tile__art {
+    position: absolute;
+    inset: 0;
+  }
+  .tile__art img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 1.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  .tile:hover .tile__art img { transform: scale(1.06); }
+  .tile__shimmer {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, transparent 30%, rgba(5, 5, 7, 0.92));
+  }
+  .tile__overlay {
+    position: absolute;
+    inset: 0;
+    padding: 5%;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    z-index: 2;
+  }
+  .tile__index {
+    font-family: 'Instrument Serif', serif;
+    font-size: 14px;
+    color: rgba(244, 244, 246, 0.6);
+    margin-bottom: 12px;
+    letter-spacing: 0.1em;
+  }
+  .tile__title {
+    font-size: clamp(36px, 5vw, 80px);
+    font-weight: 900;
+    letter-spacing: -0.03em;
+    line-height: 0.95;
+  }
+  .tile__sub {
+    margin-top: 12px;
+    font-size: clamp(14px, 1.4vw, 20px);
+    color: rgba(244, 244, 246, 0.7);
+    max-width: 50ch;
+  }
+  .tile__meta {
+    margin-top: 20px;
+    display: flex;
+    gap: 12px;
+    font-size: 12px;
+    letter-spacing: 0.05em;
+    color: rgba(244, 244, 246, 0.55);
+    text-transform: uppercase;
+  }
+
+  .foot {
+    position: relative;
+    z-index: 5;
+    padding: 160px 5vw 160px;
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+  .foot__cta {
+    font-size: clamp(56px, 11vw, 180px);
+    font-weight: 900;
+    line-height: 0.92;
+    letter-spacing: -0.045em;
+  }
+  .foot__cta em {
+    font-family: 'Instrument Serif', serif;
+    font-style: italic;
+    font-weight: 400;
+    background: linear-gradient(120deg, #6B3DFF, #FF3D88, #00D9FF);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .foot__email {
+    margin-top: 48px;
+    font-size: clamp(20px, 2vw, 28px);
+    color: rgba(244, 244, 246, 0.7);
+  }
+</style>

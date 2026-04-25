@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice">
+  <rect width="1600" height="1000" fill="#0F1419"/>
+  <g transform="translate(120, 120)" font-family="-apple-system, sans-serif">
+    <rect width="1360" height="760" rx="12" fill="#1A2129" stroke="#2A3340" stroke-width="1"/>
+    <rect x="40" y="40" width="280" height="36" rx="6" fill="#2A3340"/>
+    <text x="56" y="64" fill="#8B98A8" font-size="14" font-weight="500">Native Ads Creation · WA Web</text>
+    <rect x="40" y="120" width="640" height="600" rx="12" fill="#0F1419" stroke="#2A3340"/>
+    <rect x="80" y="160" width="200" height="14" rx="4" fill="#8B98A8" opacity="0.4"/>
+    <rect x="80" y="200" width="560" height="80" rx="8" fill="#1A2129"/>
+    <rect x="80" y="300" width="560" height="80" rx="8" fill="#1A2129"/>
+    <rect x="80" y="400" width="560" height="80" rx="8" fill="#1A2129"/>
+    <rect x="80" y="640" width="200" height="44" rx="22" fill="#25D366"/>
+    <text x="180" y="668" text-anchor="middle" fill="#0F1419" font-size="14" font-weight="600">Ship Ad</text>
+    <rect x="720" y="120" width="600" height="600" rx="12" fill="#0F1419" stroke="#2A3340"/>
+    <text x="760" y="180" fill="#8B98A8" font-size="13" font-weight="500" letter-spacing="2">DOWNRANKING V2</text>
+    <text x="760" y="240" fill="#fff" font-size="56" font-weight="700">21%</text>
+    <text x="760" y="280" fill="#8B98A8" font-size="14">reduction in NBF</text>
+    <text x="760" y="380" fill="#fff" font-size="56" font-weight="700">SS+</text>
+    <text x="760" y="420" fill="#8B98A8" font-size="14">iRev (win99: 0.0085%)</text>
+    <text x="760" y="520" fill="#fff" font-size="56" font-weight="700">91%</text>
+    <text x="760" y="560" fill="#8B98A8" font-size="14">drop-off removed (LWI redirect)</text>
+  </g>
+</svg>

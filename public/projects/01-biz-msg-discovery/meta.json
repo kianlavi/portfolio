@@ -1,0 +1,17 @@
+{
+  "title": "Biz Msg Discovery",
+  "subtitle": "The lone designer for a CTWA business pulling toward $2B by 2030",
+  "company": "Meta",
+  "role": "Sole Product Designer",
+  "year": "2024–present",
+  "tags": ["Product", "Discovery", "Cross-surface"],
+  "summary": "Owning the design surface area for Click-to-WhatsApp discovery — across Profiles, Ads Manager, Integrity, and the IG-to-WA bridge. Sole PD across 4–5 active workstreams.",
+  "featured": true,
+  "order": 1,
+  "cover": "cover.svg",
+  "media": [
+    { "src": "01-flow.svg", "caption": "Cross-surface discovery flows" },
+    { "src": "02-screens.svg", "caption": "Surface explorations" },
+    { "src": "03-prototype.svg", "caption": "Prototype walkthrough" }
+  ]
+}

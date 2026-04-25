@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000">
+  <rect width="1600" height="1000" fill="#F0F4FA"/>
+  <g transform="translate(80, 200)" font-family="-apple-system, sans-serif" fill="#0084FF">
+    <rect x="0" y="0" width="280" height="600" rx="32" fill="#fff" stroke="#0084FF" stroke-width="2"/>
+    <rect x="40" y="60" width="200" height="32" rx="16" fill="#0084FF" opacity="0.1"/>
+    <rect x="40" y="120" width="200" height="200" rx="20" fill="#0084FF" opacity="0.06"/>
+    <rect x="40" y="340" width="200" height="60" rx="12" fill="#0084FF"/>
+    <rect x="380" y="0" width="280" height="600" rx="32" fill="#fff" stroke="#0084FF" stroke-width="2"/>
+    <rect x="420" y="60" width="200" height="32" rx="16" fill="#9B72CF" opacity="0.1"/>
+    <rect x="420" y="120" width="200" height="200" rx="20" fill="#9B72CF" opacity="0.06"/>
+    <rect x="420" y="340" width="200" height="60" rx="12" fill="#9B72CF"/>
+    <rect x="760" y="0" width="280" height="600" rx="32" fill="#fff" stroke="#0084FF" stroke-width="2"/>
+    <rect x="800" y="60" width="200" height="32" rx="16" fill="#0084FF" opacity="0.1"/>
+    <rect x="800" y="120" width="200" height="200" rx="20" fill="#0084FF" opacity="0.06"/>
+    <rect x="800" y="340" width="200" height="60" rx="12" fill="#0084FF"/>
+    <rect x="1140" y="0" width="280" height="600" rx="32" fill="#fff" stroke="#0084FF" stroke-width="2"/>
+    <rect x="1180" y="60" width="200" height="32" rx="16" fill="#9B72CF" opacity="0.1"/>
+    <rect x="1180" y="120" width="200" height="200" rx="20" fill="#9B72CF" opacity="0.06"/>
+    <rect x="1180" y="340" width="200" height="60" rx="12" fill="#9B72CF"/>
+  </g>
+</svg>
