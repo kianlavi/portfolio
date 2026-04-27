@@ -40,34 +40,32 @@ const colors = ['te-orange', 'te-mint', 'te-yellow', 'te-pink'];
 
     <section class="unit unit--te-orange unit--operator" id="operator">
       <div class="unit__panel">
-        <div class="unit__head">
+        <div class="op__main">
           <div class="unit__id">
             <span class="unit__code">op-01</span>
             <span class="unit__rev">operator</span>
           </div>
-          <h2 class="unit__title">kian lavi</h2>
-          <p class="unit__desc">
+          <h2 class="op__title">kian lavi</h2>
+          <p class="op__desc">
             product designer working on business messaging at meta —
             click-to-whatsapp discovery across profiles, ads manager,
             integrity, and the instagram → whatsapp bridge.
           </p>
         </div>
 
-        <figure class="operator__shot">
+        <figure class="op__shot">
           <img src={portrait} alt="kian lavi" />
         </figure>
-      </div>
 
-      <table class="unit__spec">
-        <tbody>
-          <tr><th>model</th><td>op-01</td></tr>
-          <tr><th>function</th><td>product designer · business messaging</td></tr>
-          <tr><th>system</th><td>meta · since 2022</td></tr>
-          <tr><th>previous</th><td>apple, square</td></tr>
-          <tr><th>base</th><td>brooklyn, ny</td></tr>
-          <tr><th>contact</th><td><a href="mailto:kianlavi@protonmail.com">kianlavi@protonmail.com</a></td></tr>
-        </tbody>
-      </table>
+        <table class="op__spec">
+          <tbody>
+            <tr><th>system</th><td>meta · since 2022</td></tr>
+            <tr><th>previous</th><td>apple, square</td></tr>
+            <tr><th>base</th><td>brooklyn, ny</td></tr>
+            <tr><th>contact</th><td><a href="mailto:kianlavi@protonmail.com">email →</a></td></tr>
+          </tbody>
+        </table>
+      </div>
     </section>
 
     <section class="hero">
@@ -232,31 +230,70 @@ const colors = ['te-orange', 'te-mint', 'te-yellow', 'te-pink'];
       }
       .bar__pill--cta:hover { text-decoration: none; background: var(--te-orange); border-color: var(--te-orange); }
 
-      /* Operator unit — same panel pattern as project units, with portrait */
-      .unit--operator { margin-top: 32px; }
+      /* Operator unit — compact, fits above the fold */
+      .unit--operator { margin: 24px auto; }
       .unit--operator .unit__panel {
         display: grid;
-        grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
-        gap: clamp(28px, 4vw, 56px);
+        grid-template-columns: minmax(0, 1fr) auto auto;
+        gap: clamp(20px, 3vw, 36px);
         align-items: center;
+        padding: clamp(20px, 2.5vw, 32px) clamp(24px, 3.5vw, 44px);
       }
-      .unit--operator .unit__head { margin-bottom: 0; }
-      .operator__shot {
+      .op__main { min-width: 0; }
+      .op__title {
+        font-size: clamp(28px, 3.6vw, 44px);
+        font-weight: 600;
+        letter-spacing: -0.025em;
+        line-height: 1;
+        margin: 12px 0 10px;
+        text-transform: lowercase;
+      }
+      .op__desc {
+        font-size: clamp(13px, 1vw, 15px);
+        line-height: 1.45;
+        margin: 0;
+        max-width: 50ch;
+        opacity: 0.85;
+      }
+      .op__shot {
         margin: 0;
         background: #fff;
         border: 1px solid #1a1a1a;
         line-height: 0;
-        max-width: 280px;
-        justify-self: end;
-        width: 100%;
-        aspect-ratio: 4 / 5;
+        width: 100px;
+        height: 125px;
       }
-      .operator__shot img {
+      .op__shot img {
         width: 100%; height: 100%; object-fit: cover; display: block;
       }
-      @media (max-width: 720px) {
-        .unit--operator .unit__panel { grid-template-columns: 1fr; }
-        .operator__shot { justify-self: start; max-width: 200px; }
+      .op__spec {
+        font-family: 'JetBrains Mono', ui-monospace, monospace;
+        font-size: 10px;
+        border-collapse: collapse;
+      }
+      .op__spec th, .op__spec td {
+        text-align: left;
+        padding: 4px 12px 4px 0;
+        vertical-align: top;
+        white-space: nowrap;
+      }
+      .op__spec th {
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: rgba(0,0,0,0.55);
+        padding-right: 10px;
+      }
+      .op__spec td a { text-decoration: underline; text-underline-offset: 2px; }
+      @media (max-width: 800px) {
+        .unit--operator .unit__panel {
+          grid-template-columns: auto 1fr;
+          grid-template-areas: "shot main" "spec spec";
+          row-gap: 16px;
+        }
+        .op__main { grid-area: main; }
+        .op__shot { grid-area: shot; width: 80px; height: 100px; }
+        .op__spec { grid-area: spec; }
       }
 
       /* Hero */
