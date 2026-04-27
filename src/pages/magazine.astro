@@ -1,9 +1,7 @@
 ---
 import '../styles/reset.css';
 import StyleNav from '../components/StyleNav.astro';
-import { getProjects } from '../lib/projects';
-
-const projects = getProjects();
+import { groups, inbox } from '../lib/work';
 ---
 
 <html lang="en">
@@ -13,222 +11,253 @@ const projects = getProjects();
     <link rel="icon" type="image/svg+xml" href={`${import.meta.env.BASE_URL}favicon.svg`} />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:wght@400;500;700&display=swap" />
-    <title>Kian Lavi — Editorial</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=JetBrains+Mono:wght@400&display=swap" />
+    <title>Kian Lavi — Volume IV</title>
   </head>
   <body>
-    <header class="head">
-      <p class="head__issue">Issue 01 · Spring 2026</p>
-      <h1 class="head__masthead">Kian Lavi</h1>
-      <p class="head__sub">Selected works · Product design · Photography · Side projects</p>
-      <hr />
+    <header class="masthead">
+      <div class="folio">
+        <span>Vol. IV · No. 1</span>
+        <span>Spring 2026</span>
+      </div>
+      <h1 class="masthead__title"><em>The</em> Lavi <em>Quarterly</em></h1>
+      <div class="folio">
+        <span>Brooklyn, NY</span>
+        <span>kianlavi@protonmail.com</span>
+      </div>
     </header>
 
-    <section class="cover">
-      <div class="cover__num">01</div>
-      <div class="cover__copy">
-        <p class="cover__eyebrow">Featured Story</p>
-        <h2 class="cover__title">{projects[0]?.title}</h2>
-        <p class="cover__subtitle">{projects[0]?.subtitle}</p>
-        <p class="cover__byline">{projects[0]?.role} · {projects[0]?.company} · {projects[0]?.year}</p>
-      </div>
-      <figure class="cover__art">
-        {projects[0]?.cover && <img src={projects[0].cover} alt="Featured" />}
-      </figure>
+    <section class="lede">
+      <p class="lede__caps">From the editor —</p>
+      <p class="lede__pull">
+        Four projects, ten prototypes. Notes from a year of designing the
+        connective tissue between Meta&apos;s apps and&nbsp;WhatsApp.
+      </p>
+      <p class="lede__by">By <em>Kian Lavi</em>, Product Designer</p>
     </section>
 
-    {projects.slice(1).map((project, i) => (
-      <article class={`spread spread--${i % 3}`}>
-        <div class="spread__num">{String(i + 2).padStart(2, '0')}</div>
-        <figure class="spread__art">
-          {project.cover && <img src={project.cover} alt={project.title} />}
-        </figure>
-        <div class="spread__copy">
-          <p class="spread__eyebrow">{project.tags?.[0]}</p>
-          <h3 class="spread__title">{project.title}</h3>
-          <p class="spread__sub">{project.subtitle}</p>
-          <p class="spread__byline">{project.company} · {project.year}</p>
+    {groups.map((g, gi) => (
+      <article class="spread">
+        <div class="spread__head">
+          <span class="spread__num">No. {String(gi + 1).padStart(2, '0')}</span>
+          <span class="spread__kicker">{g.kicker}</span>
         </div>
+        <h2 class="spread__title"><em>{g.title}</em></h2>
+        <p class="spread__lede">
+          <span class="dropcap">{g.description.charAt(0)}</span>{g.description.slice(1)}
+        </p>
+
+        <div class="plates">
+          {g.clips.map((c, ci) => (
+            <figure class="plate">
+              <div class="plate__frame">
+                <video src={inbox(c.src)} autoplay muted loop playsinline preload="metadata"></video>
+              </div>
+              <figcaption class="plate__cap">
+                <span class="plate__num">Plate {gi + 1}.{ci + 1}</span>
+                <span class="plate__txt"><em>{c.caption}</em></span>
+              </figcaption>
+            </figure>
+          ))}
+        </div>
+
+        <dl class="colophon">
+          <div><dt>Year</dt><dd>{g.year}</dd></div>
+          <div><dt>Role</dt><dd>{g.role}</dd></div>
+        </dl>
       </article>
     ))}
 
-    <footer class="colophon">
-      <p>Colophon</p>
-      <p class="colophon__body">
-        Set in Cormorant Garamond and DM Sans. Made by hand. All work © Kian Lavi.
-        Reach out: kianlavi@protonmail.com.
-      </p>
+    <footer class="end">
+      <p class="end__mark">·  fin  ·</p>
+      <p class="end__line">Set in Newsreader. Printed by hand in Brooklyn, MMXXVI.</p>
     </footer>
 
     <StyleNav current="magazine" />
+
+    <style>
+      :root {
+        --paper: #f6f1e7;
+        --ink: #1a1612;
+        --ink-soft: #5a4f43;
+        --rule: rgba(26, 22, 18, 0.18);
+        --accent: #8b1b1b;
+      }
+      html, body {
+        background: var(--paper);
+        color: var(--ink);
+        font-family: 'Newsreader', 'Iowan Old Style', Georgia, serif;
+        font-size: 18px;
+        line-height: 1.55;
+      }
+      em { font-style: italic; }
+
+      .masthead {
+        text-align: center;
+        padding: 36px clamp(24px, 6vw, 80px) 24px;
+        border-bottom: 3px double var(--ink);
+      }
+      .folio {
+        display: flex; justify-content: space-between;
+        font-family: 'JetBrains Mono', ui-monospace, monospace;
+        font-size: 11px;
+        text-transform: uppercase;
+        letter-spacing: 0.18em;
+        color: var(--ink-soft);
+      }
+      .masthead__title {
+        font-size: clamp(48px, 8vw, 96px);
+        font-weight: 400;
+        letter-spacing: -0.02em;
+        line-height: 1;
+        margin: 14px 0;
+        font-style: normal;
+      }
+      .masthead__title em { font-style: italic; font-weight: 300; }
+
+      .lede {
+        max-width: 760px;
+        margin: 64px auto;
+        padding: 0 clamp(20px, 5vw, 60px);
+        text-align: center;
+      }
+      .lede__caps {
+        font-family: 'JetBrains Mono', ui-monospace, monospace;
+        font-size: 11px;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        color: var(--accent);
+        margin: 0 0 20px;
+      }
+      .lede__pull {
+        font-size: clamp(22px, 2.4vw, 32px);
+        font-weight: 300;
+        font-style: italic;
+        line-height: 1.3;
+        letter-spacing: -0.012em;
+        margin: 0 0 20px;
+      }
+      .lede__by { font-size: 14px; color: var(--ink-soft); margin: 0; }
+
+      .spread {
+        max-width: 1200px;
+        margin: 80px auto;
+        padding: 60px clamp(20px, 5vw, 60px) 0;
+        border-top: 1px solid var(--rule);
+      }
+      .spread__head {
+        display: flex; justify-content: space-between;
+        font-family: 'JetBrains Mono', ui-monospace, monospace;
+        font-size: 11px;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        color: var(--ink-soft);
+        margin-bottom: 16px;
+      }
+      .spread__num { color: var(--accent); }
+      .spread__title {
+        font-size: clamp(40px, 5vw, 64px);
+        font-weight: 400;
+        line-height: 1.05;
+        letter-spacing: -0.02em;
+        margin: 0 0 32px;
+        max-width: 18ch;
+      }
+      .spread__lede {
+        column-count: 2;
+        column-gap: 48px;
+        font-size: 17px;
+        line-height: 1.6;
+        margin: 0 0 48px;
+        max-width: 980px;
+      }
+      .dropcap {
+        float: left;
+        font-size: 4.6em;
+        line-height: 0.85;
+        padding: 6px 8px 0 0;
+        font-weight: 500;
+        font-style: italic;
+        color: var(--accent);
+      }
+      @media (max-width: 720px) { .spread__lede { column-count: 1; } }
+
+      .plates {
+        display: flex;
+        flex-wrap: wrap;
+        gap: clamp(20px, 2.5vw, 36px);
+        align-items: flex-start;
+        margin-bottom: 36px;
+      }
+      .plate { margin: 0; flex: 0 1 auto; }
+      .plate__frame {
+        background: #fff;
+        padding: 14px;
+        border: 1px solid var(--rule);
+        line-height: 0;
+      }
+      .plate__frame video {
+        display: block;
+        max-height: 56vh;
+        max-width: 100%;
+        width: auto;
+        height: auto;
+      }
+      .plate__cap {
+        display: flex;
+        gap: 14px;
+        align-items: baseline;
+        margin-top: 12px;
+        max-width: 32ch;
+      }
+      .plate__num {
+        font-family: 'JetBrains Mono', ui-monospace, monospace;
+        font-size: 10px;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--accent);
+        white-space: nowrap;
+      }
+      .plate__txt {
+        font-size: 14px;
+        line-height: 1.4;
+        color: var(--ink-soft);
+      }
+
+      .colophon {
+        display: flex;
+        gap: 32px;
+        font-family: 'JetBrains Mono', ui-monospace, monospace;
+        font-size: 11px;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--ink-soft);
+        margin: 0;
+      }
+      .colophon div { display: flex; gap: 8px; }
+      .colophon dt { color: var(--ink); }
+      .colophon dd { margin: 0; }
+
+      .end {
+        text-align: center;
+        padding: 64px 24px 96px;
+        border-top: 3px double var(--ink);
+        margin-top: 80px;
+      }
+      .end__mark {
+        font-size: 22px;
+        font-style: italic;
+        color: var(--accent);
+        margin: 0 0 8px;
+      }
+      .end__line {
+        font-family: 'JetBrains Mono', ui-monospace, monospace;
+        font-size: 11px;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--ink-soft);
+        margin: 0;
+      }
+    </style>
   </body>
 </html>
-
-<style>
-  body {
-    background: #F4EFE6;
-    color: #14110E;
-    font-family: 'DM Sans', sans-serif;
-  }
-
-  .head {
-    padding: 40px 5vw 24px;
-    border-bottom: 1px solid #14110E;
-  }
-  .head__issue {
-    font-size: 11px;
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
-    opacity: 0.6;
-    margin-bottom: 16px;
-  }
-  .head__masthead {
-    font-family: 'Cormorant Garamond', serif;
-    font-weight: 700;
-    font-size: clamp(72px, 14vw, 200px);
-    line-height: 0.85;
-    letter-spacing: -0.04em;
-  }
-  .head__sub {
-    margin-top: 24px;
-    font-size: 14px;
-    letter-spacing: 0.04em;
-    opacity: 0.7;
-  }
-  .head hr { display: none; }
-
-  .cover {
-    display: grid;
-    grid-template-columns: auto 1fr 1.4fr;
-    gap: 5vw;
-    padding: 80px 5vw 100px;
-    align-items: end;
-    border-bottom: 1px solid #14110E;
-  }
-  .cover__num {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: clamp(80px, 12vw, 180px);
-    font-style: italic;
-    font-weight: 400;
-    line-height: 0.8;
-    align-self: start;
-    opacity: 0.7;
-  }
-  .cover__copy { padding-bottom: 8px; }
-  .cover__eyebrow {
-    font-size: 11px;
-    text-transform: uppercase;
-    letter-spacing: 0.2em;
-    opacity: 0.5;
-    margin-bottom: 16px;
-  }
-  .cover__title {
-    font-family: 'Cormorant Garamond', serif;
-    font-weight: 600;
-    font-size: clamp(48px, 6vw, 88px);
-    line-height: 1;
-    letter-spacing: -0.02em;
-  }
-  .cover__subtitle {
-    font-family: 'Cormorant Garamond', serif;
-    font-style: italic;
-    font-size: clamp(20px, 2.4vw, 32px);
-    margin-top: 12px;
-    line-height: 1.2;
-    opacity: 0.8;
-  }
-  .cover__byline {
-    margin-top: 24px;
-    font-size: 12px;
-    letter-spacing: 0.05em;
-    opacity: 0.6;
-  }
-  .cover__art {
-    aspect-ratio: 4 / 5;
-    overflow: hidden;
-    background: #14110E;
-  }
-  .cover__art img { width: 100%; height: 100%; object-fit: cover; }
-
-  .spread {
-    display: grid;
-    gap: 5vw;
-    padding: 100px 5vw;
-    border-bottom: 1px solid rgba(20, 17, 14, 0.15);
-  }
-  .spread--0 {
-    grid-template-columns: 1fr 1fr;
-    align-items: center;
-  }
-  .spread--1 {
-    grid-template-columns: 2fr 1fr;
-    align-items: end;
-  }
-  .spread--2 {
-    grid-template-columns: 1fr 2fr;
-    align-items: start;
-  }
-  .spread__num {
-    grid-column: 1 / -1;
-    font-family: 'Cormorant Garamond', serif;
-    font-style: italic;
-    font-size: clamp(48px, 6vw, 96px);
-    line-height: 0.9;
-    margin-bottom: 32px;
-    opacity: 0.6;
-  }
-  .spread__art {
-    aspect-ratio: 4 / 3;
-    overflow: hidden;
-    background: #14110E;
-  }
-  .spread--1 .spread__art { aspect-ratio: 16 / 10; }
-  .spread__art img { width: 100%; height: 100%; object-fit: cover; }
-  .spread__eyebrow {
-    font-size: 11px;
-    text-transform: uppercase;
-    letter-spacing: 0.2em;
-    opacity: 0.55;
-    margin-bottom: 16px;
-  }
-  .spread__title {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: clamp(36px, 5vw, 72px);
-    font-weight: 600;
-    line-height: 1;
-    letter-spacing: -0.02em;
-  }
-  .spread__sub {
-    font-family: 'Cormorant Garamond', serif;
-    font-style: italic;
-    font-size: clamp(18px, 2vw, 26px);
-    margin-top: 12px;
-    line-height: 1.3;
-    opacity: 0.8;
-  }
-  .spread__byline {
-    margin-top: 20px;
-    font-size: 12px;
-    letter-spacing: 0.05em;
-    opacity: 0.6;
-  }
-
-  @media (max-width: 720px) {
-    .cover, .spread { grid-template-columns: 1fr !important; align-items: start !important; }
-    .cover__num, .spread__num { margin-bottom: 0; }
-  }
-
-  .colophon {
-    padding: 60px 5vw 120px;
-    border-top: 1px solid #14110E;
-    display: grid;
-    grid-template-columns: 1fr 2fr;
-    gap: 5vw;
-  }
-  .colophon p:first-child {
-    font-family: 'Cormorant Garamond', serif;
-    font-style: italic;
-    font-size: 32px;
-  }
-  .colophon__body { font-size: 14px; line-height: 1.7; opacity: 0.7; max-width: 60ch; }
-</style>

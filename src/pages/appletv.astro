@@ -1,49 +1,26 @@
 ---
 import '../styles/reset.css';
 import StyleNav from '../components/StyleNav.astro';
-import { getProjects, type Project, type MediaItem } from '../lib/projects';
+import { groups, inbox } from '../lib/work';
 
-const projects = getProjects();
+const heroDefault = groups[0].clips[0];
+const heroGroup = groups[0];
 
-function firstMotion(p: Project): MediaItem | undefined {
-  return p.media.find((m) => m.type === 'video' || m.type === 'gif');
-}
-function hasMotion(p: Project): boolean {
-  return !!firstMotion(p);
-}
-function isMobile(p: Project): boolean {
-  return !!p.tags?.some((t) => /iOS|Android|Mobile/i.test(t));
-}
-
-const meta = projects.filter((p) => p.company === 'Meta');
-const mobile = projects.filter((p) => isMobile(p));
-const side = projects.filter((p) => p.company !== 'Meta' && !isMobile(p));
-
-const heroDefault = projects.find((p) => p.featured) ?? projects[0];
-
-const rows = [
-  { id: 'meta', title: 'Recent at Meta', items: meta, shape: 'landscape' as const },
-  { id: 'mobile', title: 'Mobile prototypes', items: mobile, shape: 'portrait' as const },
-  { id: 'side', title: 'Side projects', items: side, shape: 'landscape' as const },
-].filter((r) => r.items.length);
-
-// Serialize project data for client-side hero updates
-const projectMap = Object.fromEntries(
-  projects.map((p) => [
-    p.slug,
-    {
-      title: p.title,
-      subtitle: p.subtitle,
-      company: p.company,
-      role: p.role,
-      year: p.year,
-      tags: p.tags,
-      summary: p.summary,
-      cover: p.cover,
-      motion: firstMotion(p)?.src ?? null,
-      hasMotion: hasMotion(p),
-    },
-  ]),
+// Build a flat clip map for client-side hero updates
+const clipMap = Object.fromEntries(
+  groups.flatMap((g) =>
+    g.clips.map((c, ci) => [
+      `${g.slug}-${ci}`,
+      {
+        title: g.title,
+        kicker: g.kicker,
+        year: g.year,
+        role: g.role,
+        caption: c.caption ?? '',
+        src: inbox(c.src),
+      },
+    ]),
+  ),
 );
 ---
 
@@ -63,121 +40,87 @@ const projectMap = Object.fromEntries(
         <span class="topbar__k">K</span>
         <span class="topbar__name">Kian Lavi</span>
       </div>
-      <nav class="topbar__nav" aria-label="Sections">
-        <a href="#meta" class="is-active">Work</a>
-        <a href="#mobile">Mobile</a>
-        <a href="#side">Side</a>
+      <nav class="topbar__nav">
+        {groups.map((g) => <a href={`#${g.slug}`}>{g.title}</a>)}
         <a href="mailto:kianlavi@protonmail.com">Contact</a>
       </nav>
       <div class="topbar__time" id="clock"></div>
     </header>
 
-    <section class="hero" id="hero">
-      <div class="hero__art">
-        <div class="hero__media" id="hero-media">
-          {heroDefault?.cover && <img src={heroDefault.cover} alt="" />}
-        </div>
+    <section class="hero">
+      <div class="hero__art" id="hero-art">
+        <video src={inbox(heroDefault.src)} autoplay muted loop playsinline></video>
         <div class="hero__shade"></div>
       </div>
-
       <div class="hero__copy">
         <div class="hero__eyebrow">
           <span class="dot"></span>
-          <span id="hero-eyebrow">{heroDefault?.company} · {heroDefault?.year}</span>
+          <span id="hero-eyebrow">{heroGroup.kicker} · {heroGroup.year}</span>
         </div>
-        <h1 class="hero__title" id="hero-title">{heroDefault?.title}</h1>
-        <p class="hero__subtitle" id="hero-subtitle">{heroDefault?.subtitle}</p>
-        <p class="hero__summary" id="hero-summary">{heroDefault?.summary}</p>
-        <div class="hero__meta" id="hero-meta">
-          <span><em>Role</em> {heroDefault?.role}</span>
-          {heroDefault?.tags && <span><em>Tags</em> {heroDefault.tags.join(' · ')}</span>}
-        </div>
-        <div class="hero__cta">
-          <button class="btn btn--primary">▶ Play preview</button>
-          <button class="btn btn--ghost">More info</button>
-        </div>
+        <h1 class="hero__title" id="hero-title">{heroGroup.title}</h1>
+        <p class="hero__caption" id="hero-caption">{heroDefault.caption}</p>
+        <p class="hero__role" id="hero-role">{heroGroup.role}</p>
       </div>
     </section>
 
-    {rows.map((row) => (
-      <section class="row" id={row.id} data-shape={row.shape}>
+    {groups.map((g) => (
+      <section class="row" id={g.slug}>
         <div class="row__head">
-          <h2 class="row__title">{row.title}</h2>
-          <span class="row__count">{row.items.length} {row.items.length === 1 ? 'project' : 'projects'}</span>
+          <h2 class="row__title">{g.title}</h2>
+          <span class="row__count">{g.clips.length} prototype{g.clips.length === 1 ? '' : 's'}</span>
         </div>
         <div class="row__rail">
-          {row.items.map((p) => {
-            const motion = firstMotion(p);
-            return (
-              <button
-                class="tile"
-                data-shape={row.shape}
-                data-slug={p.slug}
-                data-cover={p.cover}
-                data-motion={motion?.src ?? ''}
-                tabindex="0"
-                aria-label={p.title}
-              >
-                <div class="tile__inner">
-                  <div class="tile__shine" aria-hidden="true"></div>
-                  {p.cover && <img class="tile__cover" src={p.cover} alt="" />}
-                  {motion && (
-                    <video
-                      class="tile__video"
-                      src={motion.src}
-                      muted
-                      loop
-                      playsinline
-                      preload="none"
-                    />
-                  )}
-                  {hasMotion(p) && (
-                    <span class="tile__badge">▶ Motion</span>
-                  )}
-                  <div class="tile__scrim"></div>
-                </div>
-                <div class="tile__caption">
-                  <span class="tile__title">{p.title}</span>
-                  <span class="tile__year">{p.year}</span>
-                </div>
-              </button>
-            );
-          })}
+          {g.clips.map((c, ci) => (
+            <button
+              class="tile"
+              data-key={`${g.slug}-${ci}`}
+              data-orient={c.orientation ?? 'portrait'}
+              tabindex="0"
+              aria-label={c.caption}
+            >
+              <div class="tile__inner">
+                <div class="tile__shine" aria-hidden="true"></div>
+                <video
+                  class="tile__video"
+                  src={inbox(c.src)}
+                  muted
+                  loop
+                  playsinline
+                  preload="none"
+                ></video>
+                <div class="tile__scrim"></div>
+              </div>
+              <div class="tile__caption">{c.caption}</div>
+            </button>
+          ))}
         </div>
       </section>
     ))}
 
     <footer class="bottom">
-      <span>Use <kbd>←</kbd> <kbd>→</kbd> <kbd>↑</kbd> <kbd>↓</kbd> to navigate · <kbd>Enter</kbd> to open</span>
+      <span>Use <kbd>←</kbd> <kbd>→</kbd> <kbd>↑</kbd> <kbd>↓</kbd> to navigate · hover to preview</span>
     </footer>
 
     <StyleNav current="appletv" />
 
-    <script set:html={`window.__PROJECTS__ = ${JSON.stringify(projectMap)};`} />
+    <script set:html={`window.__CLIPS__ = ${JSON.stringify(clipMap)};`} />
     <script>
-      type ProjData = {
-        title: string; subtitle?: string; company?: string; role?: string;
-        year?: string; tags?: string[]; summary?: string; cover?: string;
-        motion: string | null; hasMotion: boolean;
-      };
-      const data = (window as any).__PROJECTS__ as Record<string, ProjData>;
+      const data = (window as any).__CLIPS__ as Record<string, {
+        title: string; kicker?: string; year: string; role?: string;
+        caption: string; src: string;
+      }>;
 
-      // Clock
       const clock = document.getElementById('clock')!;
       const tick = () => {
-        clock.textContent = new Date().toLocaleTimeString('en-US', {
-          hour: 'numeric', minute: '2-digit', hour12: true,
-        });
+        clock.textContent = new Date().toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', hour12: true });
       };
       tick(); setInterval(tick, 30_000);
 
-      // Hero update
-      const heroMedia = document.getElementById('hero-media')!;
+      const heroArt = document.getElementById('hero-art')!;
       const heroTitle = document.getElementById('hero-title')!;
-      const heroSub = document.getElementById('hero-subtitle')!;
-      const heroSummary = document.getElementById('hero-summary')!;
       const heroEyebrow = document.getElementById('hero-eyebrow')!;
-      const heroMetaEl = document.getElementById('hero-meta')!;
+      const heroCaption = document.getElementById('hero-caption')!;
+      const heroRole = document.getElementById('hero-role')!;
       const ambient = document.getElementById('ambient')!;
 
       const palettes = [
@@ -186,56 +129,31 @@ const projectMap = Object.fromEntries(
         ['#5c3a1a', '#20140a'],
         ['#1a5c3a', '#0a201a'],
         ['#5c1a3a', '#200a14'],
-        ['#3a3a5c', '#141420'],
       ];
-      const paletteFor = (slug: string) => {
+      const paletteFor = (key: string) => {
         let h = 0;
-        for (const c of slug) h = (h * 31 + c.charCodeAt(0)) >>> 0;
+        for (const c of key) h = (h * 31 + c.charCodeAt(0)) >>> 0;
         return palettes[h % palettes.length];
       };
 
-      const updateHero = (slug: string) => {
-        const p = data[slug];
+      const updateHero = (key: string) => {
+        const p = data[key];
         if (!p) return;
         heroTitle.textContent = p.title;
-        heroSub.textContent = p.subtitle ?? '';
-        heroSummary.textContent = p.summary ?? '';
-        heroEyebrow.textContent = [p.company, p.year].filter(Boolean).join(' · ');
-        heroMetaEl.innerHTML = `
-          ${p.role ? `<span><em>Role</em> ${p.role}</span>` : ''}
-          ${p.tags?.length ? `<span><em>Tags</em> ${p.tags.join(' · ')}</span>` : ''}
-        `;
-
-        // Swap hero media: prefer motion, fallback to cover
-        const src = p.motion ?? p.cover ?? '';
-        const isVid = !!p.motion;
-        heroMedia.innerHTML = isVid
-          ? `<video src="${src}" autoplay muted loop playsinline></video>`
-          : (src ? `<img src="${src}" alt="" />` : '');
-
-        const [from, to] = paletteFor(slug);
+        heroEyebrow.textContent = [p.kicker, p.year].filter(Boolean).join(' · ');
+        heroCaption.textContent = p.caption;
+        heroRole.textContent = p.role ?? '';
+        heroArt.innerHTML = `<video src="${p.src}" autoplay muted loop playsinline></video><div class="hero__shade"></div>`;
+        const [from, to] = paletteFor(key);
         ambient.style.background = `radial-gradient(60% 50% at 30% 20%, ${from} 0%, ${to} 60%, #050608 100%)`;
       };
 
-      // Initialize ambient on load with default hero
-      const firstTile = document.querySelector<HTMLButtonElement>('.tile');
-      if (firstTile) {
-        const slug = firstTile.dataset.slug!;
-        updateHero(slug);
-      }
-
-      // Tile focus engine
       const tiles = Array.from(document.querySelectorAll<HTMLButtonElement>('.tile'));
-
       const onFocus = (tile: HTMLButtonElement) => {
         tile.classList.add('is-focused');
-        const slug = tile.dataset.slug!;
-        updateHero(slug);
+        updateHero(tile.dataset.key!);
         const vid = tile.querySelector<HTMLVideoElement>('.tile__video');
-        if (vid) {
-          vid.currentTime = 0;
-          vid.play().catch(() => {});
-        }
+        if (vid) { vid.currentTime = 0; vid.play().catch(() => {}); }
       };
       const onBlur = (tile: HTMLButtonElement) => {
         tile.classList.remove('is-focused');
@@ -252,13 +170,11 @@ const projectMap = Object.fromEntries(
         tile.addEventListener('mouseleave', () => tile.blur());
         tile.addEventListener('focus', () => onFocus(tile));
         tile.addEventListener('blur', () => onBlur(tile));
-
-        // Parallax tilt
         tile.addEventListener('mousemove', (e) => {
           const rect = tile.getBoundingClientRect();
           const x = (e.clientX - rect.left) / rect.width;
           const y = (e.clientY - rect.top) / rect.height;
-          const rx = (0.5 - y) * 8; // tilt deg
+          const rx = (0.5 - y) * 8;
           const ry = (x - 0.5) * 10;
           const inner = tile.querySelector<HTMLElement>('.tile__inner')!;
           inner.style.transform = `perspective(900px) rotateX(${rx}deg) rotateY(${ry}deg) scale(1.06)`;
@@ -267,40 +183,36 @@ const projectMap = Object.fromEntries(
         });
       });
 
-      // Arrow key navigation across the rail grid
       const rails = Array.from(document.querySelectorAll<HTMLElement>('.row__rail'));
       const indexInRail = (tile: HTMLElement) => {
         const rail = tile.closest('.row__rail') as HTMLElement;
         const arr = Array.from(rail.querySelectorAll<HTMLElement>('.tile'));
         return { rail, idx: arr.indexOf(tile), arr };
       };
-      const railIndex = (rail: HTMLElement) => rails.indexOf(rail);
-
       document.addEventListener('keydown', (e) => {
         const active = document.activeElement as HTMLElement | null;
         if (!active?.classList.contains('tile')) {
           if (['ArrowDown','ArrowUp','ArrowLeft','ArrowRight'].includes(e.key)) {
-            e.preventDefault();
-            tiles[0]?.focus();
+            e.preventDefault(); tiles[0]?.focus();
           }
           return;
         }
         const { idx, arr, rail } = indexInRail(active);
-        const ri = railIndex(rail);
+        const ri = rails.indexOf(rail);
         let next: HTMLElement | null = null;
         if (e.key === 'ArrowRight') next = arr[idx + 1] ?? null;
         else if (e.key === 'ArrowLeft') next = arr[idx - 1] ?? null;
         else if (e.key === 'ArrowDown') {
-          const nextRail = rails[ri + 1];
-          if (nextRail) {
-            const nextArr = Array.from(nextRail.querySelectorAll<HTMLElement>('.tile'));
-            next = nextArr[Math.min(idx, nextArr.length - 1)] ?? null;
+          const nr = rails[ri + 1];
+          if (nr) {
+            const na = Array.from(nr.querySelectorAll<HTMLElement>('.tile'));
+            next = na[Math.min(idx, na.length - 1)] ?? null;
           }
         } else if (e.key === 'ArrowUp') {
-          const prevRail = rails[ri - 1];
-          if (prevRail) {
-            const prevArr = Array.from(prevRail.querySelectorAll<HTMLElement>('.tile'));
-            next = prevArr[Math.min(idx, prevArr.length - 1)] ?? null;
+          const pr = rails[ri - 1];
+          if (pr) {
+            const pa = Array.from(pr.querySelectorAll<HTMLElement>('.tile'));
+            next = pa[Math.min(idx, pa.length - 1)] ?? null;
           }
         }
         if (next) {
@@ -316,22 +228,17 @@ const projectMap = Object.fromEntries(
         --bg: #050608;
         --ink: #f4f4f6;
         --ink-soft: rgba(244, 244, 246, 0.65);
-        --ink-muted: rgba(244, 244, 246, 0.42);
+        --ink-mute: rgba(244, 244, 246, 0.42);
         --line: rgba(255, 255, 255, 0.08);
-        --tile-radius: 14px;
-        --row-gap: 14px;
       }
-
       html, body {
         background: var(--bg);
         color: var(--ink);
-        font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', system-ui, sans-serif;
-        font-feature-settings: 'ss01', 'ss02';
+        font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', system-ui, sans-serif;
         -webkit-font-smoothing: antialiased;
         font-size: 15px;
         line-height: 1.45;
       }
-
       .ambient {
         position: fixed; inset: 0; z-index: 0;
         background: radial-gradient(60% 50% at 30% 20%, #1a3a5c 0%, #0a1420 60%, #050608 100%);
@@ -345,7 +252,6 @@ const projectMap = Object.fromEntries(
       }
       body > *:not(.ambient):not(.vignette) { position: relative; z-index: 2; }
 
-      /* Top bar */
       .topbar {
         display: grid;
         grid-template-columns: 1fr auto 1fr;
@@ -353,38 +259,21 @@ const projectMap = Object.fromEntries(
         padding: 22px 56px;
         gap: 24px;
       }
-      .topbar__brand {
-        display: flex; align-items: center; gap: 12px;
-        font-size: 14px; letter-spacing: 0.01em;
-      }
+      .topbar__brand { display: flex; align-items: center; gap: 12px; font-size: 14px; }
       .topbar__k {
         display: inline-grid; place-items: center;
         width: 28px; height: 28px;
         background: linear-gradient(180deg, rgba(255,255,255,0.18), rgba(255,255,255,0.04));
         border: 1px solid rgba(255,255,255,0.18);
         border-radius: 8px;
-        font-weight: 600; font-size: 14px;
+        font-weight: 600;
       }
-      .topbar__name { color: var(--ink); font-weight: 500; }
-      .topbar__nav {
-        display: flex; gap: 28px; justify-content: center;
-        font-size: 14px; font-weight: 500;
-      }
-      .topbar__nav a {
-        color: var(--ink-soft);
-        text-decoration: none;
-        padding: 6px 0;
-        transition: color 200ms;
-      }
-      .topbar__nav a:hover, .topbar__nav a.is-active { color: var(--ink); }
-      .topbar__time {
-        justify-self: end;
-        color: var(--ink-soft);
-        font-variant-numeric: tabular-nums;
-        font-size: 14px;
-      }
+      .topbar__name { font-weight: 500; }
+      .topbar__nav { display: flex; gap: 28px; justify-content: center; font-size: 14px; font-weight: 500; }
+      .topbar__nav a { color: var(--ink-soft); text-decoration: none; transition: color 200ms; }
+      .topbar__nav a:hover { color: var(--ink); }
+      .topbar__time { justify-self: end; color: var(--ink-soft); font-variant-numeric: tabular-nums; font-size: 14px; }
 
-      /* Hero */
       .hero {
         display: grid;
         grid-template-columns: 1.4fr 1fr;
@@ -402,7 +291,7 @@ const projectMap = Object.fromEntries(
         aspect-ratio: 16 / 10;
         max-height: 60vh;
       }
-      .hero__media, .hero__media img, .hero__media video {
+      .hero__art video {
         width: 100%; height: 100%; object-fit: cover; display: block;
       }
       .hero__shade {
@@ -410,10 +299,7 @@ const projectMap = Object.fromEntries(
         background: linear-gradient(135deg, rgba(0,0,0,0.0) 40%, rgba(0,0,0,0.3) 100%);
         pointer-events: none;
       }
-      .hero__copy {
-        align-self: center;
-        padding: 16px 0;
-      }
+      .hero__copy { align-self: center; padding: 16px 0; }
       .hero__eyebrow {
         display: inline-flex; align-items: center; gap: 8px;
         font-size: 12px; letter-spacing: 0.14em;
@@ -427,120 +313,69 @@ const projectMap = Object.fromEntries(
         box-shadow: 0 0 12px #5cf0a4;
       }
       .hero__title {
-        font-size: clamp(40px, 4.5vw, 64px);
+        font-size: clamp(36px, 4vw, 56px);
         font-weight: 700;
         letter-spacing: -0.02em;
-        line-height: 1.02;
+        line-height: 1.04;
         margin: 0 0 14px;
       }
-      .hero__subtitle {
-        font-size: clamp(18px, 1.4vw, 22px);
-        font-weight: 500;
+      .hero__caption {
+        font-size: clamp(16px, 1.3vw, 20px);
         color: var(--ink);
-        margin: 0 0 18px;
+        margin: 0 0 12px;
         max-width: 38ch;
       }
-      .hero__summary {
-        font-size: 15px;
+      .hero__role {
+        font-size: 13px;
         color: var(--ink-soft);
-        max-width: 48ch;
-        margin: 0 0 24px;
-      }
-      .hero__meta {
-        display: flex; flex-wrap: wrap; gap: 24px;
-        font-size: 13px; color: var(--ink-soft);
-        margin-bottom: 28px;
-      }
-      .hero__meta em {
-        font-style: normal;
-        color: var(--ink-muted);
-        text-transform: uppercase;
-        letter-spacing: 0.12em;
-        font-size: 11px;
-        margin-right: 8px;
-      }
-      .hero__cta { display: flex; gap: 12px; }
-      .btn {
-        appearance: none; border: 0; cursor: pointer;
-        font: inherit; font-weight: 600;
-        padding: 12px 22px;
-        border-radius: 999px;
-        font-size: 14px;
-        transition: transform 150ms, background 200ms;
-      }
-      .btn:hover { transform: scale(1.03); }
-      .btn--primary { background: #fff; color: #0a0a0a; }
-      .btn--ghost {
-        background: rgba(255,255,255,0.1);
-        color: var(--ink);
-        backdrop-filter: blur(20px);
-        border: 1px solid rgba(255,255,255,0.14);
+        margin: 0;
       }
 
-      /* Rows */
       .row { padding: 22px 0 22px 56px; }
       .row__head {
         display: flex; align-items: baseline; justify-content: space-between;
         padding-right: 56px; margin-bottom: 14px;
       }
-      .row__title {
-        font-size: 18px;
-        font-weight: 600;
-        letter-spacing: -0.005em;
-        margin: 0;
-      }
-      .row__count {
-        font-size: 12px;
-        color: var(--ink-muted);
-        letter-spacing: 0.04em;
-      }
+      .row__title { font-size: 18px; font-weight: 600; margin: 0; }
+      .row__count { font-size: 12px; color: var(--ink-mute); }
       .row__rail {
         display: flex;
-        gap: var(--row-gap);
+        gap: 14px;
         overflow-x: auto;
-        scroll-snap-type: x proximity;
         scrollbar-width: none;
         padding: 30px 56px 30px 0;
         margin: -30px 0;
       }
       .row__rail::-webkit-scrollbar { display: none; }
 
-      /* Tile */
       .tile {
         appearance: none; background: none; border: 0; padding: 0; margin: 0;
         font: inherit; color: inherit; text-align: left; cursor: pointer;
         flex: 0 0 auto;
-        scroll-snap-align: start;
         outline: none;
       }
-      .tile[data-shape="landscape"] { width: 280px; }
-      .tile[data-shape="portrait"] { width: 180px; }
+      .tile[data-orient="portrait"] { width: 180px; }
+      .tile[data-orient="landscape"] { width: 320px; }
 
       .tile__inner {
         position: relative;
-        border-radius: var(--tile-radius);
+        border-radius: 14px;
         overflow: hidden;
         background: #1a1d24;
         box-shadow: 0 6px 18px -8px rgba(0,0,0,0.6), 0 0 0 1px rgba(255,255,255,0.04);
-        transition: transform 280ms cubic-bezier(0.2, 0.7, 0.2, 1),
-                    box-shadow 280ms ease;
+        transition: transform 280ms cubic-bezier(0.2, 0.7, 0.2, 1), box-shadow 280ms ease;
         transform-style: preserve-3d;
         will-change: transform;
       }
-      .tile[data-shape="landscape"] .tile__inner { aspect-ratio: 16 / 10; }
-      .tile[data-shape="portrait"] .tile__inner { aspect-ratio: 9 / 16; }
+      .tile[data-orient="portrait"] .tile__inner { aspect-ratio: 9 / 16; }
+      .tile[data-orient="landscape"] .tile__inner { aspect-ratio: 16 / 10; }
 
-      .tile__cover, .tile__video {
+      .tile__video {
         position: absolute; inset: 0;
         width: 100%; height: 100%;
         object-fit: cover;
         display: block;
-        transition: opacity 300ms ease;
       }
-      .tile__video { opacity: 0; }
-      .tile.is-focused .tile__video { opacity: 1; }
-      .tile.is-focused .tile__cover { opacity: 0.0; }
-
       .tile__shine {
         position: absolute; inset: 0;
         opacity: 0;
@@ -549,65 +384,33 @@ const projectMap = Object.fromEntries(
         mix-blend-mode: screen;
       }
       .tile.is-focused .tile__shine { opacity: 1; }
-
       .tile__scrim {
         position: absolute; inset: 0;
-        background: linear-gradient(180deg, transparent 55%, rgba(0,0,0,0.45) 100%);
+        background: linear-gradient(180deg, transparent 55%, rgba(0,0,0,0.4) 100%);
         pointer-events: none;
       }
-
-      .tile__badge {
-        position: absolute; top: 10px; left: 10px;
-        background: rgba(0,0,0,0.55);
-        backdrop-filter: blur(8px);
-        -webkit-backdrop-filter: blur(8px);
-        color: #fff;
-        font-size: 10px;
-        font-weight: 600;
-        letter-spacing: 0.12em;
-        text-transform: uppercase;
-        padding: 5px 9px;
-        border-radius: 999px;
-        border: 1px solid rgba(255,255,255,0.18);
-      }
-
-      .tile__caption {
-        display: flex; justify-content: space-between; align-items: baseline;
-        gap: 12px;
-        padding: 12px 4px 0;
-        opacity: 0;
-        transform: translateY(-4px);
-        transition: opacity 200ms ease, transform 200ms ease;
-      }
-      .tile.is-focused .tile__caption {
-        opacity: 1;
-        transform: translateY(0);
-      }
-      .tile__title {
-        font-size: 13px;
-        font-weight: 600;
-        color: var(--ink);
-      }
-      .tile__year {
-        font-size: 11px;
-        color: var(--ink-muted);
-        font-variant-numeric: tabular-nums;
-      }
-
       .tile.is-focused .tile__inner {
         box-shadow:
           0 30px 60px -10px rgba(0,0,0,0.7),
           0 0 0 2px rgba(255,255,255,0.6),
           0 0 40px -5px rgba(255,255,255,0.15);
       }
+      .tile__caption {
+        padding: 12px 4px 0;
+        font-size: 13px;
+        color: var(--ink);
+        opacity: 0;
+        transform: translateY(-4px);
+        transition: opacity 200ms ease, transform 200ms ease;
+        max-width: 28ch;
+      }
+      .tile.is-focused .tile__caption { opacity: 1; transform: translateY(0); }
 
-      /* Bottom hint */
       .bottom {
         text-align: center;
         padding: 40px 56px 56px;
         font-size: 12px;
-        color: var(--ink-muted);
-        letter-spacing: 0.02em;
+        color: var(--ink-mute);
       }
       .bottom kbd {
         display: inline-block;
@@ -617,19 +420,13 @@ const projectMap = Object.fromEntries(
         border-radius: 4px;
         font-family: inherit;
         font-size: 11px;
-        margin: 0 1px;
       }
-
       @media (max-width: 900px) {
-        .topbar, .hero, .row, .bottom { padding-left: 24px; padding-right: 24px; }
+        .topbar, .row, .bottom { padding-left: 24px; padding-right: 24px; }
         .row { padding-left: 24px; }
         .row__rail { padding-right: 24px; }
         .row__head { padding-right: 24px; }
-        .hero {
-          grid-template-columns: 1fr;
-          gap: 24px;
-          min-height: auto;
-        }
+        .hero { padding: 24px; grid-template-columns: 1fr; gap: 24px; min-height: auto; }
       }
     </style>
   </body>

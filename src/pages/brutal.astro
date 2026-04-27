@@ -1,9 +1,9 @@
 ---
 import '../styles/reset.css';
 import StyleNav from '../components/StyleNav.astro';
-import { getProjects } from '../lib/projects';
+import { groups, inbox } from '../lib/work';
 
-const projects = getProjects();
+const totalClips = groups.reduce((n, g) => n + g.clips.length, 0);
 ---
 
 <html lang="en">
@@ -13,161 +13,239 @@ const projects = getProjects();
     <link rel="icon" type="image/svg+xml" href={`${import.meta.env.BASE_URL}favicon.svg`} />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Archivo+Black&display=swap" />
-    <title>Kian Lavi — Brutalist</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&display=swap" />
+    <title>KIAN LAVI / WORK</title>
   </head>
   <body>
-    <header class="head">
-      <div class="head__top">
-        <span>K. LAVI</span>
-        <span>v0.0.1</span>
-        <span>2026</span>
-        <span class="head__live">● LIVE</span>
+    <header class="bar">
+      <div class="bar__id">
+        <span>KIAN.LAVI</span>
+        <span>v04.27.26</span>
       </div>
-      <h1 class="head__title">
-        PRODUCT<br />DESIGNER.<br />NOT A<br />WEBSITE.
-      </h1>
-      <div class="head__bottom">
-        <span>↳ scroll for the work</span>
-        <span>EOF</span>
+      <div class="bar__index">
+        {groups.map((g, i) => (
+          <a href={`#${g.slug}`}>{String(i + 1).padStart(2, '0')} / {g.title.toUpperCase()}</a>
+        ))}
       </div>
     </header>
 
-    {projects.map((p, i) => (
-      <article class="row">
-        <div class="row__index">
-          <span class="row__num">{String(i + 1).padStart(2, '0')}</span>
-          <span class="row__year">{p.year}</span>
+    <section class="head">
+      <h1 class="head__title">PRODUCT&nbsp;DESIGNER<br/>BUSINESS&nbsp;MESSAGING<br/>META&nbsp;PLATFORMS&nbsp;INC.</h1>
+      <table class="head__table">
+        <tbody>
+          <tr><th>NAME</th><td>Kian Lavi</td></tr>
+          <tr><th>BASE</th><td>Brooklyn, NY</td></tr>
+          <tr><th>EMAIL</th><td><a href="mailto:kianlavi@protonmail.com">kianlavi@protonmail.com</a></td></tr>
+          <tr><th>WORKS</th><td>{groups.length} projects · {totalClips} prototypes</td></tr>
+          <tr><th>UPDATED</th><td>2026-04-27</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    {groups.map((g, gi) => (
+      <section class="entry" id={g.slug}>
+        <div class="entry__num">[ {String(gi + 1).padStart(2, '0')} / {String(groups.length).padStart(2, '0')} ]</div>
+        <h2 class="entry__title">{g.title.toUpperCase()}</h2>
+        <table class="entry__meta">
+          <tbody>
+            <tr><th>SCOPE</th><td>{g.kicker}</td></tr>
+            <tr><th>YEAR</th><td>{g.year}</td></tr>
+            <tr><th>ROLE</th><td>{g.role}</td></tr>
+            <tr><th>FILES</th><td>{g.clips.length}</td></tr>
+          </tbody>
+        </table>
+        <p class="entry__desc">{g.description}</p>
+        <hr class="entry__rule" />
+        <div class="entry__grid">
+          {g.clips.map((c, ci) => (
+            <figure class="frame">
+              <div class="frame__file">FILE_{String(gi + 1).padStart(2, '0')}.{String(ci + 1).padStart(2, '0')} — {c.src}</div>
+              <div class="frame__box">
+                <video src={inbox(c.src)} autoplay muted loop playsinline preload="metadata"></video>
+              </div>
+              <figcaption class="frame__cap">&gt; {c.caption}</figcaption>
+            </figure>
+          ))}
         </div>
-        <div class="row__art">
-          {p.cover && <img src={p.cover} alt={p.title} />}
-          <div class="row__art-tape">{p.company?.toUpperCase()}</div>
-        </div>
-        <div class="row__copy">
-          <h2 class="row__title">{p.title.toUpperCase()}</h2>
-          <p class="row__sub">{p.subtitle}</p>
-          <p class="row__summary">{p.summary}</p>
-          <ul class="row__tags">
-            {p.tags?.map((t) => <li>[{t}]</li>)}
-          </ul>
-        </div>
-      </article>
+      </section>
     ))}
 
-    <footer class="foot">
-      <p>END OF FILE.</p>
-      <p class="foot__contact">
-        EMAIL: KIANLAVI@PROTONMAIL.COM<br />
-        SOCIAL: @KIANLAVI
-      </p>
+    <footer class="end">
+      <div>EOF</div>
+      <div>KIAN.LAVI@PROTONMAIL.COM</div>
+      <div>© MMXXVI</div>
     </footer>
 
     <StyleNav current="brutal" />
+
+    <style>
+      :root {
+        --bg: #f0ede4;
+        --ink: #0a0a0a;
+        --ink-soft: #4a4a4a;
+        --rule: #0a0a0a;
+        --hi: #ff3300;
+      }
+      html, body {
+        background: var(--bg);
+        color: var(--ink);
+        font-family: 'JetBrains Mono', ui-monospace, monospace;
+        font-size: 14px;
+        line-height: 1.45;
+        font-weight: 400;
+      }
+      a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+      a:hover { background: var(--hi); color: #fff; text-decoration: none; }
+
+      .bar {
+        position: sticky; top: 0; z-index: 50;
+        background: var(--bg);
+        border-bottom: 2px solid var(--rule);
+        padding: 10px clamp(16px, 3vw, 32px);
+        display: flex; align-items: center; justify-content: space-between;
+        gap: 24px;
+        font-size: 11px;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+      }
+      .bar__id { display: flex; gap: 16px; font-weight: 700; }
+      .bar__index { display: flex; gap: 16px; flex-wrap: wrap; }
+      .bar__index a { text-decoration: none; }
+      .bar__index a:hover { background: var(--hi); color: #fff; }
+
+      .head {
+        padding: clamp(36px, 6vh, 80px) clamp(16px, 3vw, 32px);
+        border-bottom: 2px solid var(--rule);
+        display: grid;
+        grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+        gap: 48px;
+      }
+      .head__title {
+        font-size: clamp(32px, 5vw, 64px);
+        font-weight: 700;
+        letter-spacing: -0.02em;
+        line-height: 1;
+        margin: 0;
+        text-transform: uppercase;
+      }
+      .head__table {
+        font-size: 13px;
+        border-collapse: collapse;
+        align-self: end;
+      }
+      .head__table th, .head__table td {
+        text-align: left;
+        padding: 6px 16px 6px 0;
+        border-top: 1px solid var(--rule);
+        vertical-align: top;
+      }
+      .head__table tr:last-child th, .head__table tr:last-child td { border-bottom: 1px solid var(--rule); }
+      .head__table th {
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        white-space: nowrap;
+        color: var(--ink-soft);
+        width: 100px;
+      }
+
+      .entry {
+        padding: clamp(36px, 6vh, 64px) clamp(16px, 3vw, 32px);
+        border-bottom: 2px solid var(--rule);
+      }
+      .entry__num {
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        color: var(--hi);
+        margin-bottom: 12px;
+      }
+      .entry__title {
+        font-size: clamp(28px, 4vw, 48px);
+        font-weight: 700;
+        letter-spacing: -0.02em;
+        line-height: 1;
+        margin: 0 0 24px;
+      }
+      .entry__meta {
+        font-size: 12px;
+        border-collapse: collapse;
+        margin: 0 0 20px;
+      }
+      .entry__meta th, .entry__meta td {
+        text-align: left;
+        padding: 4px 16px 4px 0;
+        border-top: 1px dashed var(--rule);
+      }
+      .entry__meta tr:last-child th, .entry__meta tr:last-child td { border-bottom: 1px dashed var(--rule); }
+      .entry__meta th {
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        width: 80px;
+        color: var(--ink-soft);
+      }
+      .entry__desc {
+        font-size: 14px;
+        max-width: 70ch;
+        margin: 0 0 24px;
+      }
+      .entry__rule {
+        border: 0;
+        height: 0;
+        border-top: 1px solid var(--rule);
+        margin: 0 0 24px;
+      }
+      .entry__grid {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 16px;
+        align-items: flex-start;
+      }
+      .frame { margin: 0; flex: 0 1 auto; }
+      .frame__file {
+        font-size: 10px;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        background: var(--ink);
+        color: var(--bg);
+        padding: 4px 8px;
+        margin-bottom: 0;
+        font-weight: 700;
+      }
+      .frame__box {
+        border: 2px solid var(--rule);
+        background: #fff;
+        line-height: 0;
+      }
+      .frame__box video {
+        display: block;
+        max-height: 56vh;
+        max-width: 100%;
+        width: auto;
+        height: auto;
+      }
+      .frame__cap {
+        font-size: 11px;
+        margin-top: 8px;
+        max-width: 36ch;
+        color: var(--ink-soft);
+      }
+
+      .end {
+        padding: 24px clamp(16px, 3vw, 32px);
+        border-top: 2px solid var(--rule);
+        display: flex; justify-content: space-between; gap: 24px;
+        font-size: 11px;
+        text-transform: uppercase;
+        font-weight: 700;
+        letter-spacing: 0.06em;
+      }
+
+      @media (max-width: 800px) {
+        .head { grid-template-columns: 1fr; }
+        .bar__index { display: none; }
+      }
+    </style>
   </body>
 </html>
-
-<style>
-  body {
-    background: #FFFFFF;
-    color: #000000;
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 14px;
-  }
-
-  .head {
-    border-bottom: 4px solid #000;
-    padding: 24px;
-  }
-  .head__top {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 16px;
-    font-size: 12px;
-    letter-spacing: 0.1em;
-    margin-bottom: 60px;
-  }
-  .head__live { color: #00FF66; text-align: right; }
-  .head__title {
-    font-family: 'Archivo Black', sans-serif;
-    font-size: clamp(64px, 14vw, 200px);
-    line-height: 0.85;
-    letter-spacing: -0.04em;
-    margin-bottom: 60px;
-  }
-  .head__bottom {
-    display: flex;
-    justify-content: space-between;
-    font-size: 12px;
-    letter-spacing: 0.1em;
-  }
-
-  .row {
-    display: grid;
-    grid-template-columns: 80px 1fr 1fr;
-    gap: 24px;
-    padding: 32px 24px;
-    border-bottom: 2px solid #000;
-    transition: background 0.15s;
-  }
-  .row:hover { background: #00FF66; }
-  .row__index {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-    font-size: 12px;
-  }
-  .row__num {
-    font-family: 'Archivo Black', sans-serif;
-    font-size: 48px;
-    line-height: 1;
-  }
-  .row__year { opacity: 0.6; }
-  .row__art {
-    position: relative;
-    border: 2px solid #000;
-    aspect-ratio: 4 / 3;
-    overflow: hidden;
-  }
-  .row__art img { width: 100%; height: 100%; object-fit: cover; }
-  .row__art-tape {
-    position: absolute;
-    top: 12px;
-    left: -8px;
-    background: #000;
-    color: #FFF;
-    font-size: 10px;
-    padding: 4px 12px;
-    letter-spacing: 0.15em;
-    transform: rotate(-3deg);
-  }
-  .row:hover .row__art-tape { background: #00FF66; color: #000; transform: rotate(0); }
-  .row__title {
-    font-family: 'Archivo Black', sans-serif;
-    font-size: clamp(28px, 4vw, 48px);
-    line-height: 0.9;
-    margin-bottom: 12px;
-  }
-  .row__sub { font-size: 16px; margin-bottom: 16px; }
-  .row__summary { font-size: 13px; line-height: 1.5; opacity: 0.75; margin-bottom: 16px; }
-  .row__tags { display: flex; flex-wrap: wrap; gap: 8px; font-size: 11px; }
-
-  @media (max-width: 720px) {
-    .row { grid-template-columns: 1fr; }
-    .head__top { grid-template-columns: repeat(2, 1fr); }
-  }
-
-  .foot {
-    padding: 60px 24px 120px;
-    border-top: 4px solid #000;
-    font-family: 'Archivo Black', sans-serif;
-    font-size: clamp(32px, 5vw, 64px);
-    line-height: 1;
-  }
-  .foot__contact {
-    font-family: 'JetBrains Mono', monospace;
-    font-weight: 400;
-    font-size: 13px;
-    margin-top: 32px;
-    line-height: 1.6;
-  }
-</style>

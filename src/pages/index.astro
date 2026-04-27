@@ -1,9 +1,9 @@
 ---
 import '../styles/reset.css';
 import StyleNav from '../components/StyleNav.astro';
-import { getProjects } from '../lib/projects';
-
-const projects = getProjects();
+import { groups, inbox, portrait } from '../lib/work';
+const featured = groups[0];
+const featuredClip = featured.clips[0];
 ---
 
 <html lang="en">
@@ -11,283 +11,218 @@ const projects = getProjects();
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="icon" type="image/svg+xml" href={`${import.meta.env.BASE_URL}favicon.svg`} />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,300;1,6..72,400&display=swap" />
-    <title>Kian Lavi</title>
+    <title>Kian Lavi — Designer</title>
   </head>
   <body>
-    <span class="paper" aria-hidden="true"></span>
-
-    <header class="mark">
-      <span class="mark__k">K</span>
-      <span class="mark__rule"></span>
-      <span class="mark__name"><em>Kian</em> Lavi</span>
+    <header class="nav">
+      <a class="nav__brand" href={import.meta.env.BASE_URL}>Kian Lavi</a>
+      <nav class="nav__links">
+        {groups.map((g) => <a href={`#${g.slug}`}>{g.title}</a>)}
+        <a href="mailto:kianlavi@protonmail.com" class="nav__cta">Contact</a>
+      </nav>
     </header>
 
-    <section class="opening">
-      <p class="opening__line">A small archive of considered work.</p>
-      <p class="opening__byline">
-        Product design at <em>Meta</em>, and a few projects of my own.
-      </p>
+    <section class="hero">
+      <div class="hero__copy">
+        <p class="hero__eyebrow">Product Designer · Meta</p>
+        <h1 class="hero__title">Designing the surfaces<br/>that bring people to&nbsp;WhatsApp.</h1>
+        <p class="hero__sub">A small selection of recent prototypes, mostly mobile.</p>
+      </div>
+      <figure class="hero__video">
+        <video src={inbox(featuredClip.src)} autoplay muted loop playsinline></video>
+      </figure>
     </section>
 
-    {projects.map((p, i) => (
-      <article class="leaf">
-        <div class="leaf__chrome">
-          <span class="leaf__plate">
-            <span>Plate {String(i + 1).padStart(2, '0')}</span>
-            <span class="leaf__yr">{p.year}</span>
-          </span>
-        </div>
-
-        <figure class="leaf__art">
-          {p.cover && (
-            <img src={p.cover} alt={`${p.title} — cover`} />
-          )}
-          <figcaption class="leaf__cap">
-            <em>Fig.</em> {p.subtitle}
-          </figcaption>
-        </figure>
-
-        <div class="leaf__copy">
-          <h2 class="leaf__title">
-            <em>{p.title}</em>
-          </h2>
-          <p class="leaf__body">{p.summary}</p>
-          <dl class="leaf__notes">
-            <div><dt>Role</dt><dd>{p.role}</dd></div>
-            <div><dt>For</dt><dd>{p.company}</dd></div>
-            {p.tags && <div><dt>On</dt><dd>{p.tags.join(', ')}</dd></div>}
+    {groups.map((g) => (
+      <section class="project" id={g.slug}>
+        <header class="project__head">
+          <span class="project__kicker">{g.kicker}</span>
+          <h2 class="project__title">{g.title}</h2>
+          <p class="project__desc">{g.description}</p>
+          <dl class="project__meta">
+            <div><dt>Year</dt><dd>{g.year}</dd></div>
+            <div><dt>Role</dt><dd>{g.role}</dd></div>
           </dl>
+        </header>
+        <div class="project__clips" data-count={g.clips.length}>
+          {g.clips.map((c) => (
+            <figure class="card" data-orient={c.orientation ?? 'portrait'}>
+              <div class="card__frame">
+                <video src={inbox(c.src)} autoplay muted loop playsinline preload="metadata"></video>
+              </div>
+              <figcaption>{c.caption}</figcaption>
+            </figure>
+          ))}
         </div>
-      </article>
+      </section>
     ))}
 
-    <footer class="colophon">
-      <p class="colophon__line">
-        This page was set in <em>Newsreader</em>. Designed and made by hand
-        in <em>Portland, Maine</em>.
-      </p>
-      <p class="colophon__contact">
-        <em>K</em> · kianlavi@protonmail.com
-      </p>
+    <footer class="foot">
+      <p>kianlavi@protonmail.com · Brooklyn</p>
     </footer>
 
     <StyleNav current="apple" />
+
+    <style>
+      :root {
+        --bg: #f5f5f7;
+        --card: #ffffff;
+        --ink: #1d1d1f;
+        --ink-soft: #6e6e73;
+        --rule: #d2d2d7;
+        --accent: #0071e3;
+        --r: 18px;
+      }
+      html, body {
+        background: var(--bg);
+        color: var(--ink);
+        font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', system-ui, sans-serif;
+        -webkit-font-smoothing: antialiased;
+        font-size: 17px;
+        line-height: 1.47;
+      }
+      a { color: inherit; text-decoration: none; }
+
+      .nav {
+        position: sticky; top: 0; z-index: 50;
+        background: rgba(245,245,247,0.85);
+        backdrop-filter: saturate(180%) blur(20px);
+        -webkit-backdrop-filter: saturate(180%) blur(20px);
+        border-bottom: 1px solid rgba(0,0,0,0.06);
+        display: flex; align-items: center; justify-content: space-between;
+        padding: 14px clamp(20px, 4vw, 48px);
+      }
+      .nav__brand { font-weight: 600; font-size: 17px; letter-spacing: -0.01em; }
+      .nav__links { display: flex; gap: 28px; font-size: 13px; color: var(--ink-soft); }
+      .nav__links a:hover { color: var(--ink); }
+      .nav__cta { color: var(--accent) !important; font-weight: 500; }
+
+      .hero {
+        max-width: 1280px;
+        margin: 0 auto;
+        padding: clamp(56px, 10vh, 120px) clamp(20px, 4vw, 48px);
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr);
+        gap: clamp(32px, 6vw, 80px);
+        align-items: center;
+      }
+      .hero__eyebrow {
+        font-size: 13px;
+        color: var(--accent);
+        font-weight: 500;
+        margin: 0 0 18px;
+        letter-spacing: -0.005em;
+      }
+      .hero__title {
+        font-size: clamp(36px, 5.5vw, 72px);
+        font-weight: 600;
+        line-height: 1.04;
+        letter-spacing: -0.025em;
+        margin: 0 0 22px;
+        max-width: 14ch;
+      }
+      .hero__sub {
+        font-size: clamp(17px, 1.4vw, 21px);
+        color: var(--ink-soft);
+        max-width: 36ch;
+        margin: 0;
+      }
+      .hero__video {
+        margin: 0;
+        aspect-ratio: 9 / 16;
+        max-height: 60vh;
+        background: #000;
+        border-radius: var(--r);
+        overflow: hidden;
+        box-shadow: 0 30px 60px -20px rgba(0,0,0,0.25), 0 0 0 1px rgba(0,0,0,0.04);
+        justify-self: center;
+        width: auto;
+      }
+      .hero__video video { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+      .project {
+        max-width: 1280px;
+        margin: 0 auto;
+        padding: clamp(48px, 8vh, 96px) clamp(20px, 4vw, 48px);
+      }
+      .project__head { max-width: 720px; margin: 0 0 36px; }
+      .project__kicker {
+        display: inline-block;
+        font-size: 12px;
+        color: var(--accent);
+        font-weight: 500;
+        letter-spacing: 0.02em;
+        margin-bottom: 8px;
+      }
+      .project__title {
+        font-size: clamp(28px, 3vw, 40px);
+        font-weight: 600;
+        letter-spacing: -0.02em;
+        line-height: 1.1;
+        margin: 0 0 14px;
+      }
+      .project__desc {
+        font-size: 17px;
+        color: var(--ink-soft);
+        margin: 0 0 18px;
+      }
+      .project__meta {
+        display: flex; gap: 24px; margin: 0;
+        font-size: 13px; color: var(--ink-soft);
+      }
+      .project__meta div { display: contents; }
+      .project__meta dt {
+        font-weight: 500; color: var(--ink);
+        margin-right: 6px;
+      }
+      .project__meta dd { margin: 0 18px 0 0; }
+
+      .project__clips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: clamp(14px, 1.6vw, 24px);
+        align-items: flex-start;
+      }
+      .card { margin: 0; flex: 0 1 auto; }
+      .card__frame {
+        background: var(--card);
+        border-radius: var(--r);
+        overflow: hidden;
+        box-shadow: 0 20px 40px -20px rgba(0,0,0,0.18), 0 0 0 1px rgba(0,0,0,0.04);
+        transition: transform 240ms ease, box-shadow 240ms ease;
+        line-height: 0;
+      }
+      .card__frame:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 30px 60px -20px rgba(0,0,0,0.24), 0 0 0 1px rgba(0,0,0,0.04);
+      }
+      .card__frame video {
+        display: block;
+        max-height: 56vh;
+        max-width: 100%;
+        width: auto;
+        height: auto;
+      }
+      .card figcaption {
+        font-size: 13px;
+        color: var(--ink-soft);
+        padding: 10px 4px 0;
+        max-width: 32ch;
+      }
+
+      .foot {
+        text-align: center;
+        padding: 80px 24px;
+        font-size: 13px;
+        color: var(--ink-soft);
+        border-top: 1px solid var(--rule);
+      }
+
+      @media (max-width: 800px) {
+        .hero { grid-template-columns: 1fr; }
+        .hero__video { max-height: 50vh; }
+        .nav__links a:not(.nav__cta) { display: none; }
+      }
+    </style>
   </body>
 </html>
-
-<style>
-  body {
-    background: #F2EBDC;
-    color: #1B1A17;
-    font-family: 'Newsreader', 'Iowan Old Style', Georgia, serif;
-    font-weight: 400;
-    font-size: 18px;
-    line-height: 1.5;
-    position: relative;
-    overflow-x: hidden;
-  }
-
-  /* a barely-there warm grain on top of the page,
-     like aged Bristol board. */
-  .paper {
-    position: fixed;
-    inset: 0;
-    z-index: 1;
-    pointer-events: none;
-    opacity: 0.5;
-    background-image:
-      radial-gradient(rgba(140, 110, 70, 0.08) 1px, transparent 1px),
-      radial-gradient(rgba(140, 110, 70, 0.05) 1px, transparent 1px);
-    background-size: 3px 3px, 7px 7px;
-    background-position: 0 0, 1px 2px;
-    mix-blend-mode: multiply;
-  }
-
-  body > * {
-    position: relative;
-    z-index: 2;
-  }
-
-  .mark {
-    display: grid;
-    grid-template-columns: auto 1fr auto;
-    align-items: center;
-    gap: 16px;
-    padding: 32px 6vw;
-    font-size: 14px;
-    letter-spacing: 0.02em;
-  }
-  .mark__k {
-    font-style: italic;
-    font-size: 26px;
-    font-weight: 300;
-    line-height: 1;
-  }
-  .mark__rule {
-    height: 1px;
-    background: rgba(27, 26, 23, 0.25);
-  }
-  .mark__name { font-style: normal; }
-  .mark__name em { font-style: italic; }
-
-  .opening {
-    padding: 28vh 6vw 24vh;
-    max-width: 1280px;
-    margin: 0 auto;
-    text-align: left;
-  }
-  .opening__line {
-    font-size: clamp(40px, 6vw, 88px);
-    font-weight: 300;
-    font-style: italic;
-    line-height: 1.05;
-    letter-spacing: -0.015em;
-    max-width: 18ch;
-    color: #1B1A17;
-  }
-  .opening__byline {
-    margin-top: 36px;
-    font-size: clamp(18px, 1.6vw, 22px);
-    font-weight: 400;
-    line-height: 1.45;
-    color: rgba(27, 26, 23, 0.6);
-    max-width: 36ch;
-  }
-  .opening__byline em {
-    font-style: italic;
-    color: #1B1A17;
-  }
-
-  .leaf {
-    max-width: 1280px;
-    margin: 0 auto;
-    padding: 14vh 6vw;
-    border-top: 1px solid rgba(27, 26, 23, 0.12);
-  }
-
-  .leaf__chrome {
-    display: flex;
-    justify-content: flex-end;
-    margin-bottom: 32px;
-  }
-  .leaf__plate {
-    display: inline-flex;
-    gap: 16px;
-    font-size: 11px;
-    text-transform: uppercase;
-    letter-spacing: 0.18em;
-    color: rgba(27, 26, 23, 0.55);
-  }
-  .leaf__yr { font-style: italic; text-transform: none; letter-spacing: 0.04em; }
-
-  .leaf__art {
-    margin: 0 auto 48px;
-    max-width: 1100px;
-    background: #fff;
-    padding: 18px;
-    box-shadow:
-      0 1px 0 rgba(27, 26, 23, 0.05),
-      0 30px 60px -30px rgba(80, 60, 30, 0.2);
-  }
-  .leaf__art img {
-    display: block;
-    width: 100%;
-    height: auto;
-    aspect-ratio: 16 / 10;
-    object-fit: cover;
-  }
-  .leaf__cap {
-    margin-top: 14px;
-    font-size: 13px;
-    line-height: 1.5;
-    color: rgba(27, 26, 23, 0.55);
-    text-align: center;
-    font-weight: 400;
-  }
-  .leaf__cap em {
-    font-style: italic;
-    color: rgba(27, 26, 23, 0.7);
-  }
-
-  .leaf__copy {
-    max-width: 720px;
-    margin: 0 auto;
-    text-align: center;
-    padding: 0 16px;
-  }
-  .leaf__title {
-    font-size: clamp(40px, 5vw, 72px);
-    font-weight: 300;
-    line-height: 1;
-    letter-spacing: -0.012em;
-  }
-  .leaf__title em { font-style: italic; }
-
-  .leaf__body {
-    margin-top: 28px;
-    font-size: clamp(18px, 1.5vw, 22px);
-    line-height: 1.55;
-    color: rgba(27, 26, 23, 0.78);
-    max-width: 50ch;
-    margin-left: auto;
-    margin-right: auto;
-  }
-
-  .leaf__notes {
-    margin-top: 40px;
-    display: inline-grid;
-    grid-template-columns: auto auto;
-    gap: 4px 24px;
-    text-align: left;
-    font-size: 13px;
-    color: rgba(27, 26, 23, 0.6);
-  }
-  .leaf__notes div { display: contents; }
-  .leaf__notes dt {
-    font-style: italic;
-    color: rgba(27, 26, 23, 0.45);
-    margin: 0;
-  }
-  .leaf__notes dd {
-    margin: 0;
-    color: rgba(27, 26, 23, 0.85);
-  }
-
-  @media (max-width: 720px) {
-    .opening { padding: 18vh 6vw; }
-    .leaf { padding: 10vh 6vw; }
-    .leaf__chrome { justify-content: flex-start; }
-  }
-
-  .colophon {
-    border-top: 1px solid rgba(27, 26, 23, 0.18);
-    padding: 14vh 6vw 18vh;
-    max-width: 1280px;
-    margin: 0 auto;
-    text-align: center;
-  }
-  .colophon__line {
-    font-size: clamp(20px, 2vw, 28px);
-    font-weight: 300;
-    line-height: 1.4;
-    color: rgba(27, 26, 23, 0.7);
-    max-width: 40ch;
-    margin: 0 auto;
-  }
-  .colophon__line em { font-style: italic; color: #1B1A17; }
-  .colophon__contact {
-    margin-top: 32px;
-    font-size: 13px;
-    letter-spacing: 0.06em;
-    color: rgba(27, 26, 23, 0.55);
-  }
-  .colophon__contact em {
-    font-style: italic;
-    font-size: 22px;
-    margin-right: 8px;
-    color: #1B1A17;
-  }
-</style>
