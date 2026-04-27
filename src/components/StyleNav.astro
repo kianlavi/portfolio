@@ -4,28 +4,30 @@ const base = import.meta.env.BASE_URL;
 const join = (p: string) => `${base}${base.endsWith('/') ? '' : '/'}${p.replace(/^\//, '')}`;
 
 const styles = [
-  { slug: join(''), name: 'Apple HIG', key: 'apple' },
+  { slug: join(''), name: 'TE', key: 'te' },
+  { slug: join('apple'), name: 'Apple HIG', key: 'apple' },
   { slug: join('studio'), name: 'Studio', key: 'studio' },
-  { slug: join('te'), name: 'TE', key: 'te' },
   { slug: join('te-ii'), name: 'TE II', key: 'te-ii' },
 ];
 ---
 
-<nav class="style-nav" aria-label="Style switcher">
-  <span class="style-nav__label">Preview style →</span>
-  <ul>
-    {styles.map((s) => (
-      <li>
-        <a
-          href={s.slug}
-          class={current === s.key ? 'is-active' : ''}
-        >
-          {s.name}
-        </a>
-      </li>
-    ))}
-  </ul>
-</nav>
+{import.meta.env.DEV && (
+  <nav class="style-nav" aria-label="Style switcher">
+    <span class="style-nav__label">Preview style →</span>
+    <ul>
+      {styles.map((s) => (
+        <li>
+          <a
+            href={s.slug}
+            class={current === s.key ? 'is-active' : ''}
+          >
+            {s.name}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </nav>
+)}
 
 <style>
   .style-nav {

@@ -1,0 +1,228 @@
+---
+import '../styles/reset.css';
+import StyleNav from '../components/StyleNav.astro';
+import { groups, inbox, portrait } from '../lib/work';
+const featured = groups[0];
+const featuredClip = featured.clips[0];
+---
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" type="image/svg+xml" href={`${import.meta.env.BASE_URL}favicon.svg`} />
+    <title>Kian Lavi — Designer</title>
+  </head>
+  <body>
+    <header class="nav">
+      <a class="nav__brand" href={import.meta.env.BASE_URL}>Kian Lavi</a>
+      <nav class="nav__links">
+        {groups.map((g) => <a href={`#${g.slug}`}>{g.title}</a>)}
+        <a href="mailto:kianlavi@protonmail.com" class="nav__cta">Contact</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <div class="hero__copy">
+        <p class="hero__eyebrow">Product Designer · Meta</p>
+        <h1 class="hero__title">Designing the surfaces<br/>that bring people to&nbsp;WhatsApp.</h1>
+        <p class="hero__sub">A small selection of recent prototypes, mostly mobile.</p>
+      </div>
+      <figure class="hero__video">
+        <video src={inbox(featuredClip.src)} autoplay muted loop playsinline></video>
+      </figure>
+    </section>
+
+    {groups.map((g) => (
+      <section class="project" id={g.slug}>
+        <header class="project__head">
+          <span class="project__kicker">{g.kicker}</span>
+          <h2 class="project__title">{g.title}</h2>
+          <p class="project__desc">{g.description}</p>
+          <dl class="project__meta">
+            <div><dt>Year</dt><dd>{g.year}</dd></div>
+            <div><dt>Role</dt><dd>{g.role}</dd></div>
+          </dl>
+        </header>
+        <div class="project__clips" data-count={g.clips.length}>
+          {g.clips.map((c) => (
+            <figure class="card" data-orient={c.orientation ?? 'portrait'}>
+              <div class="card__frame">
+                <video src={inbox(c.src)} autoplay muted loop playsinline preload="metadata"></video>
+              </div>
+              <figcaption>{c.caption}</figcaption>
+            </figure>
+          ))}
+        </div>
+      </section>
+    ))}
+
+    <footer class="foot">
+      <p>kianlavi@protonmail.com · Brooklyn</p>
+    </footer>
+
+    <StyleNav current="apple" />
+
+    <style>
+      :root {
+        --bg: #f5f5f7;
+        --card: #ffffff;
+        --ink: #1d1d1f;
+        --ink-soft: #6e6e73;
+        --rule: #d2d2d7;
+        --accent: #0071e3;
+        --r: 18px;
+      }
+      html, body {
+        background: var(--bg);
+        color: var(--ink);
+        font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', system-ui, sans-serif;
+        -webkit-font-smoothing: antialiased;
+        font-size: 17px;
+        line-height: 1.47;
+      }
+      a { color: inherit; text-decoration: none; }
+
+      .nav {
+        position: sticky; top: 0; z-index: 50;
+        background: rgba(245,245,247,0.85);
+        backdrop-filter: saturate(180%) blur(20px);
+        -webkit-backdrop-filter: saturate(180%) blur(20px);
+        border-bottom: 1px solid rgba(0,0,0,0.06);
+        display: flex; align-items: center; justify-content: space-between;
+        padding: 14px clamp(20px, 4vw, 48px);
+      }
+      .nav__brand { font-weight: 600; font-size: 17px; letter-spacing: -0.01em; }
+      .nav__links { display: flex; gap: 28px; font-size: 13px; color: var(--ink-soft); }
+      .nav__links a:hover { color: var(--ink); }
+      .nav__cta { color: var(--accent) !important; font-weight: 500; }
+
+      .hero {
+        max-width: 1280px;
+        margin: 0 auto;
+        padding: clamp(56px, 10vh, 120px) clamp(20px, 4vw, 48px);
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr);
+        gap: clamp(32px, 6vw, 80px);
+        align-items: center;
+      }
+      .hero__eyebrow {
+        font-size: 13px;
+        color: var(--accent);
+        font-weight: 500;
+        margin: 0 0 18px;
+        letter-spacing: -0.005em;
+      }
+      .hero__title {
+        font-size: clamp(36px, 5.5vw, 72px);
+        font-weight: 600;
+        line-height: 1.04;
+        letter-spacing: -0.025em;
+        margin: 0 0 22px;
+        max-width: 14ch;
+      }
+      .hero__sub {
+        font-size: clamp(17px, 1.4vw, 21px);
+        color: var(--ink-soft);
+        max-width: 36ch;
+        margin: 0;
+      }
+      .hero__video {
+        margin: 0;
+        aspect-ratio: 9 / 16;
+        max-height: 60vh;
+        background: #000;
+        border-radius: var(--r);
+        overflow: hidden;
+        box-shadow: 0 30px 60px -20px rgba(0,0,0,0.25), 0 0 0 1px rgba(0,0,0,0.04);
+        justify-self: center;
+        width: auto;
+      }
+      .hero__video video { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+      .project {
+        max-width: 1280px;
+        margin: 0 auto;
+        padding: clamp(48px, 8vh, 96px) clamp(20px, 4vw, 48px);
+      }
+      .project__head { max-width: 720px; margin: 0 0 36px; }
+      .project__kicker {
+        display: inline-block;
+        font-size: 12px;
+        color: var(--accent);
+        font-weight: 500;
+        letter-spacing: 0.02em;
+        margin-bottom: 8px;
+      }
+      .project__title {
+        font-size: clamp(28px, 3vw, 40px);
+        font-weight: 600;
+        letter-spacing: -0.02em;
+        line-height: 1.1;
+        margin: 0 0 14px;
+      }
+      .project__desc {
+        font-size: 17px;
+        color: var(--ink-soft);
+        margin: 0 0 18px;
+      }
+      .project__meta {
+        display: flex; gap: 24px; margin: 0;
+        font-size: 13px; color: var(--ink-soft);
+      }
+      .project__meta div { display: contents; }
+      .project__meta dt {
+        font-weight: 500; color: var(--ink);
+        margin-right: 6px;
+      }
+      .project__meta dd { margin: 0 18px 0 0; }
+
+      .project__clips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: clamp(14px, 1.6vw, 24px);
+        align-items: flex-start;
+      }
+      .card { margin: 0; flex: 0 1 auto; }
+      .card__frame {
+        background: var(--card);
+        border-radius: var(--r);
+        overflow: hidden;
+        box-shadow: 0 20px 40px -20px rgba(0,0,0,0.18), 0 0 0 1px rgba(0,0,0,0.04);
+        transition: transform 240ms ease, box-shadow 240ms ease;
+        line-height: 0;
+      }
+      .card__frame:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 30px 60px -20px rgba(0,0,0,0.24), 0 0 0 1px rgba(0,0,0,0.04);
+      }
+      .card__frame video {
+        display: block;
+        max-height: 56vh;
+        max-width: 100%;
+        width: auto;
+        height: auto;
+      }
+      .card figcaption {
+        font-size: 13px;
+        color: var(--ink-soft);
+        padding: 10px 4px 0;
+        max-width: 32ch;
+      }
+
+      .foot {
+        text-align: center;
+        padding: 80px 24px;
+        font-size: 13px;
+        color: var(--ink-soft);
+        border-top: 1px solid var(--rule);
+      }
+
+      @media (max-width: 800px) {
+        .hero { grid-template-columns: 1fr; }
+        .hero__video { max-height: 50vh; }
+        .nav__links a:not(.nav__cta) { display: none; }
+      }
+    </style>
+  </body>
+</html>
