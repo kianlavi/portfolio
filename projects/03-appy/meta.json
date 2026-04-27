@@ -1,0 +1,14 @@
+{
+  "title": "Appy",
+  "subtitle": "A pixel-art showcase for the apps I make",
+  "company": "Side project",
+  "role": "Designer & developer",
+  "year": "2025",
+  "tags": ["Web", "Design system", "Visual"],
+  "summary": "A late-90s, kawaii showcase site for personal apps — TikTok-style snap scroll on mobile, responsive grid on desktop.",
+  "order": 3,
+  "cover": "cover.svg",
+  "media": [
+    { "src": "01-grid.svg", "caption": "Desktop grid view" }
+  ]
+}

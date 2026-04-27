@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice">
+  <rect width="1600" height="1000" fill="#FFF8E7"/>
+  <g transform="translate(80, 80)">
+    <rect width="440" height="280" rx="16" fill="#E8D5F5"/>
+    <rect x="40" y="40" width="80" height="80" rx="12" fill="#9B72CF"/>
+    <rect x="40" y="160" width="240" height="20" rx="4" fill="#9B72CF" opacity="0.5"/>
+    <rect x="40" y="200" width="180" height="14" rx="4" fill="#9B72CF" opacity="0.3"/>
+  </g>
+  <g transform="translate(560, 80)">
+    <rect width="440" height="280" rx="16" fill="#D5F5E3"/>
+    <rect x="40" y="40" width="80" height="80" rx="12" fill="#72CF9B"/>
+    <rect x="40" y="160" width="240" height="20" rx="4" fill="#72CF9B" opacity="0.5"/>
+    <rect x="40" y="200" width="180" height="14" rx="4" fill="#72CF9B" opacity="0.3"/>
+  </g>
+  <g transform="translate(1040, 80)">
+    <rect width="440" height="280" rx="16" fill="#FFDAB9"/>
+    <rect x="40" y="40" width="80" height="80" rx="12" fill="#FF9966"/>
+    <rect x="40" y="160" width="240" height="20" rx="4" fill="#FF9966" opacity="0.5"/>
+    <rect x="40" y="200" width="180" height="14" rx="4" fill="#FF9966" opacity="0.3"/>
+  </g>
+  <g transform="translate(80, 400)">
+    <rect width="440" height="280" rx="16" fill="#FFB6C1"/>
+    <rect x="40" y="40" width="80" height="80" rx="12" fill="#FF6B81"/>
+    <rect x="40" y="160" width="240" height="20" rx="4" fill="#FF6B81" opacity="0.5"/>
+    <rect x="40" y="200" width="180" height="14" rx="4" fill="#FF6B81" opacity="0.3"/>
+  </g>
+  <g transform="translate(560, 400)">
+    <rect width="440" height="280" rx="16" fill="#E8D5F5"/>
+    <rect x="40" y="40" width="80" height="80" rx="12" fill="#7BA7CF"/>
+    <rect x="40" y="160" width="240" height="20" rx="4" fill="#7BA7CF" opacity="0.5"/>
+    <rect x="40" y="200" width="180" height="14" rx="4" fill="#7BA7CF" opacity="0.3"/>
+  </g>
+  <g transform="translate(1040, 400)">
+    <rect width="440" height="280" rx="16" fill="#D5F5E3"/>
+    <rect x="40" y="40" width="80" height="80" rx="12" fill="#9B72CF"/>
+    <rect x="40" y="160" width="240" height="20" rx="4" fill="#9B72CF" opacity="0.5"/>
+    <rect x="40" y="200" width="180" height="14" rx="4" fill="#9B72CF" opacity="0.3"/>
+  </g>
+</svg>

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice">
+  <rect width="1600" height="1000" fill="#1A1A1A"/>
+  <g transform="translate(60, 60)">
+    <rect width="480" height="640" fill="#3C2E1F"/>
+    <rect width="480" height="640" fill="url(#ph1)" opacity="0.6"/>
+  </g>
+  <g transform="translate(580, 60)">
+    <rect width="320" height="320" fill="#5C4E3F"/>
+    <rect y="340" width="320" height="300" fill="#4C3E2F"/>
+  </g>
+  <g transform="translate(940, 60)">
+    <rect width="600" height="380" fill="#2E2E2E"/>
+    <rect y="400" width="600" height="240" fill="#3E3E3E"/>
+  </g>
+  <g transform="translate(60, 740)">
+    <rect width="800" height="200" fill="#4E3E2E"/>
+  </g>
+  <g transform="translate(900, 740)">
+    <rect width="640" height="200" fill="#2E3E4E"/>
+  </g>
+  <defs>
+    <linearGradient id="ph1" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FFB347" stop-opacity="0.6"/>
+      <stop offset="100%" stop-color="#000" stop-opacity="0.3"/>
+    </linearGradient>
+  </defs>
+</svg>

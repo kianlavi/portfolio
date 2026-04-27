@@ -1,0 +1,16 @@
+{
+  "title": "lp",
+  "subtitle": "A live music tracker for the people who actually go",
+  "company": "Side project",
+  "role": "Designer & developer",
+  "year": "2025–26",
+  "tags": ["iOS", "SwiftUI", "Music"],
+  "summary": "An iOS app for swiping through artists you've seen live, building a passport of venues, and discovering who's touring near you.",
+  "link": "https://github.com/kianlavi/lp",
+  "order": 2,
+  "cover": "cover.svg",
+  "media": [
+    { "src": "01-stamps.svg", "caption": "Venue passport" },
+    { "src": "02-swipe.svg", "caption": "Artist swipe deck" }
+  ]
+}
