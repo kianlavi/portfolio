@@ -1,0 +1,542 @@
+---
+import '../styles/reset.css';
+import StyleNav from '../components/StyleNav.astro';
+import { groups, inbox, allClips } from '../lib/work';
+
+const codes: Record<string, string> = {
+  'ptwa': 'ptwa-01',
+  'ig-to-wa': 'igw-02',
+  '3pd': 'tpd-03',
+  'bcf': 'bcf-04',
+};
+
+const tones: Record<string, { bg: string; ink: string; name: string }> = {
+  'ptwa':     { bg: '#ff5500', ink: '#000000', name: 'orange' },
+  'ig-to-wa': { bg: '#ffe600', ink: '#000000', name: 'yellow' },
+  '3pd':      { bg: '#5cccff', ink: '#000000', name: 'blue' },
+  'bcf':      { bg: '#4dd1a4', ink: '#000000', name: 'mint' },
+};
+
+const featured = groups[0];
+const featuredClip = featured.clips[0];
+const featuredTone = tones[featured.slug];
+---
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" type="image/svg+xml" href={`${import.meta.env.BASE_URL}favicon.svg`} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&family=JetBrains+Mono:wght@400;500&display=swap" />
+    <title>kian lavi</title>
+  </head>
+  <body>
+
+    <header class="nav">
+      <a class="nav__brand" href={import.meta.env.BASE_URL}>kian lavi</a>
+      <nav class="nav__links">
+        <a href="#products">products</a>
+        <a href="#about">about</a>
+        <a href="mailto:kianlavi@protonmail.com">contact</a>
+      </nav>
+    </header>
+
+    <section class="hero" style={`background:${featuredTone.bg};color:${featuredTone.ink}`}>
+      <div class="hero__caption">
+        <span class="hero__model">{codes[featured.slug]}</span>
+        <span class="hero__sep">·</span>
+        <span class="hero__name">{featured.title.toLowerCase()}</span>
+      </div>
+      <figure class="hero__shot">
+        <video src={inbox(featuredClip.src)} autoplay muted loop playsinline></video>
+      </figure>
+      <div class="hero__foot">
+        <span>color · {featuredTone.name}</span>
+        <span>shipped · {featured.year}</span>
+      </div>
+    </section>
+
+    <section class="lockup">
+      <h1 class="lockup__title">designed at meta.<br/>built for phones.</h1>
+      <p class="lockup__sub">
+        a small line of mobile prototypes from the past year — each one a
+        product designed end-to-end for click-to-whatsapp and the surrounding
+        surfaces. tap any product to learn more.
+      </p>
+    </section>
+
+    <section class="grid" id="products">
+      {groups.map((g) => {
+        const t = tones[g.slug];
+        const c = g.clips[0];
+        return (
+          <a class="card" href={`#${g.slug}`} style={`--bg:${t.bg};color:${t.ink}`}>
+            <div class="card__panel">
+              <div class="card__shot">
+                <video src={inbox(c.src)} autoplay muted loop playsinline preload="metadata"></video>
+              </div>
+            </div>
+            <div class="card__meta">
+              <div class="card__title">
+                <span class="card__model">{codes[g.slug]}</span>
+                <span>{g.title.toLowerCase()}</span>
+              </div>
+              <div class="card__tag">{(g.kicker ?? '').toLowerCase()}</div>
+            </div>
+          </a>
+        );
+      })}
+    </section>
+
+    {groups.map((g) => {
+      const t = tones[g.slug];
+      return (
+        <article class="product" id={g.slug}>
+          <div class="product__hero" style={`background:${t.bg};color:${t.ink}`}>
+            <div class="product__id">{codes[g.slug]}</div>
+            <h2 class="product__title">{g.title.toLowerCase()}</h2>
+            <p class="product__tagline">{(g.kicker ?? '').toLowerCase()}</p>
+            <figure class="product__shot">
+              <video src={inbox(g.clips[0].src)} autoplay muted loop playsinline preload="metadata"></video>
+            </figure>
+          </div>
+
+          <div class="product__body">
+            <p class="product__lede">{g.description}</p>
+          </div>
+
+          {g.clips.length > 1 && (
+            <div class="product__features">
+              {g.clips.slice(1).map((c, i) => (
+                <section class="feature" style={i % 2 === 0 ? `background:#f5f5f3` : ''}>
+                  <div class="feature__num">{String(i + 2).padStart(2, '0')}</div>
+                  <h3 class="feature__title">{c.caption?.toLowerCase()}</h3>
+                  <figure class="feature__shot">
+                    <video src={inbox(c.src)} autoplay muted loop playsinline preload="metadata"></video>
+                  </figure>
+                </section>
+              ))}
+            </div>
+          )}
+
+          <div class="product__specs">
+            <h4 class="specs__head">tech specs</h4>
+            <table class="specs">
+              <tbody>
+                <tr><th>model</th><td>{codes[g.slug]}</td></tr>
+                <tr><th>color</th><td>{t.name}</td></tr>
+                <tr><th>category</th><td>{(g.kicker ?? '').toLowerCase()}</td></tr>
+                <tr><th>year</th><td>{g.year}</td></tr>
+                <tr><th>role</th><td>{(g.role ?? '').toLowerCase()}</td></tr>
+                <tr><th>prototypes</th><td>{g.clips.length} files</td></tr>
+                <tr><th>platform</th><td>ios · android · web</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+      );
+    })}
+
+    <section class="about" id="about">
+      <h2 class="about__title">about</h2>
+      <div class="about__grid">
+        <p class="about__body">
+          kian lavi is a product designer based in brooklyn, currently working
+          on business messaging at meta. previously at apple and square.
+        </p>
+        <table class="about__specs">
+          <tbody>
+            <tr><th>name</th><td>kian lavi</td></tr>
+            <tr><th>role</th><td>product designer</td></tr>
+            <tr><th>company</th><td>meta · business messaging</td></tr>
+            <tr><th>focus</th><td>click-to-whatsapp, ptwa, ig→wa</td></tr>
+            <tr><th>location</th><td>brooklyn, ny</td></tr>
+            <tr><th>email</th><td><a href="mailto:kianlavi@protonmail.com">kianlavi@protonmail.com</a></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <footer class="foot">
+      <div class="foot__cols">
+        <div>
+          <div class="foot__h">products</div>
+          {groups.map((g) => (
+            <a class="foot__l" href={`#${g.slug}`}>{codes[g.slug]} · {g.title.toLowerCase()}</a>
+          ))}
+        </div>
+        <div>
+          <div class="foot__h">company</div>
+          <a class="foot__l" href="#about">about</a>
+          <a class="foot__l" href="mailto:kianlavi@protonmail.com">contact</a>
+        </div>
+        <div>
+          <div class="foot__h">elsewhere</div>
+          <a class="foot__l" href="https://github.com/kianlavi" target="_blank" rel="noreferrer">github</a>
+          <a class="foot__l" href="#">linkedin</a>
+        </div>
+      </div>
+      <div class="foot__base">
+        <span>© mmxxvi · kian lavi</span>
+        <span>brooklyn, ny</span>
+      </div>
+    </footer>
+
+    <StyleNav current="te-ii" />
+
+    <style>
+      :root {
+        --ink: #000;
+        --ink-soft: #555;
+        --line: #000;
+        --paper: #fff;
+        --tone: #f5f5f3;
+      }
+      html, body {
+        background: var(--paper);
+        color: var(--ink);
+        font-family: 'Inter', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+        -webkit-font-smoothing: antialiased;
+        font-size: 15px;
+        line-height: 1.45;
+        font-weight: 400;
+      }
+      a { color: inherit; text-decoration: none; }
+      h1, h2, h3, h4 { font-weight: 700; letter-spacing: -0.025em; }
+
+      /* Nav */
+      .nav {
+        position: sticky; top: 0; z-index: 50;
+        background: var(--paper);
+        border-bottom: 1px solid var(--line);
+        display: flex; justify-content: space-between; align-items: center;
+        padding: 14px clamp(16px, 3vw, 32px);
+        font-size: 13px;
+      }
+      .nav__brand { font-weight: 700; }
+      .nav__links { display: flex; gap: 24px; }
+      .nav__links a:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+      /* Hero — full color panel with product video centered */
+      .hero {
+        padding: clamp(40px, 8vh, 96px) clamp(16px, 4vw, 56px);
+        text-align: center;
+      }
+      .hero__caption {
+        display: inline-flex; align-items: center; gap: 10px;
+        font-family: 'JetBrains Mono', ui-monospace, monospace;
+        font-size: 12px;
+        font-weight: 500;
+        margin-bottom: 32px;
+      }
+      .hero__sep { opacity: 0.4; }
+      .hero__shot {
+        margin: 0 auto;
+        max-width: 320px;
+      }
+      .hero__shot video {
+        display: block;
+        width: 100%;
+        max-height: 70vh;
+        height: auto;
+        object-fit: contain;
+      }
+      .hero__foot {
+        display: flex; justify-content: space-between;
+        max-width: 760px;
+        margin: 32px auto 0;
+        font-family: 'JetBrains Mono', ui-monospace, monospace;
+        font-size: 11px;
+        text-transform: lowercase;
+        opacity: 0.7;
+      }
+
+      /* Lockup statement */
+      .lockup {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: clamp(72px, 14vh, 160px) clamp(20px, 5vw, 64px);
+      }
+      .lockup__title {
+        font-size: clamp(40px, 7vw, 96px);
+        font-weight: 700;
+        letter-spacing: -0.035em;
+        line-height: 1;
+        margin: 0 0 24px;
+        text-transform: lowercase;
+        max-width: 14ch;
+      }
+      .lockup__sub {
+        font-size: clamp(16px, 1.4vw, 20px);
+        color: var(--ink-soft);
+        max-width: 52ch;
+        margin: 0;
+      }
+
+      /* Product grid — TE-style cards */
+      .grid {
+        max-width: 1280px;
+        margin: 0 auto;
+        padding: 0 clamp(16px, 3vw, 32px) clamp(48px, 8vh, 80px);
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        gap: 16px;
+      }
+      .card {
+        display: block;
+        transition: transform 240ms cubic-bezier(0.34, 1.56, 0.64, 1);
+      }
+      .card:hover { transform: translateY(-4px); }
+      .card__panel {
+        background: var(--bg);
+        aspect-ratio: 4 / 3;
+        display: grid;
+        place-items: center;
+        padding: 36px;
+        overflow: hidden;
+      }
+      .card__shot {
+        max-width: 60%;
+        max-height: 100%;
+      }
+      .card__shot video {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        max-height: 280px;
+      }
+      .card__meta {
+        padding: 14px 4px;
+        display: flex; justify-content: space-between; align-items: baseline;
+        gap: 12px;
+      }
+      .card__title {
+        display: flex; gap: 8px; align-items: baseline;
+        font-weight: 600;
+        font-size: 14px;
+      }
+      .card__model {
+        font-family: 'JetBrains Mono', ui-monospace, monospace;
+        color: var(--ink-soft);
+        font-weight: 500;
+      }
+      .card__tag {
+        font-family: 'JetBrains Mono', ui-monospace, monospace;
+        font-size: 11px;
+        color: var(--ink-soft);
+      }
+
+      /* Product page */
+      .product {
+        border-top: 1px solid var(--line);
+      }
+      .product__hero {
+        padding: clamp(48px, 10vh, 128px) clamp(24px, 5vw, 64px);
+        text-align: center;
+      }
+      .product__id {
+        font-family: 'JetBrains Mono', ui-monospace, monospace;
+        font-size: 13px;
+        font-weight: 500;
+        margin-bottom: 16px;
+      }
+      .product__title {
+        font-size: clamp(48px, 8vw, 120px);
+        line-height: 0.95;
+        margin: 0 0 14px;
+        text-transform: lowercase;
+      }
+      .product__tagline {
+        font-family: 'JetBrains Mono', ui-monospace, monospace;
+        font-size: 13px;
+        margin: 0 0 48px;
+        opacity: 0.8;
+      }
+      .product__shot {
+        margin: 0 auto;
+        max-width: 360px;
+      }
+      .product__shot video {
+        display: block;
+        width: 100%;
+        max-height: 70vh;
+        height: auto;
+        object-fit: contain;
+      }
+
+      .product__body {
+        max-width: 760px;
+        margin: 0 auto;
+        padding: clamp(56px, 10vh, 112px) clamp(20px, 5vw, 48px) clamp(40px, 6vh, 80px);
+        text-align: center;
+      }
+      .product__lede {
+        font-size: clamp(20px, 2vw, 28px);
+        font-weight: 500;
+        letter-spacing: -0.015em;
+        line-height: 1.35;
+        margin: 0;
+        color: var(--ink);
+      }
+
+      /* Features (extra prototypes after the hero one) */
+      .product__features { display: block; }
+      .feature {
+        padding: clamp(48px, 10vh, 120px) clamp(20px, 5vw, 48px);
+        text-align: center;
+      }
+      .feature__num {
+        font-family: 'JetBrains Mono', ui-monospace, monospace;
+        font-size: 12px;
+        font-weight: 500;
+        color: var(--ink-soft);
+        margin-bottom: 12px;
+      }
+      .feature__title {
+        font-size: clamp(28px, 3vw, 40px);
+        font-weight: 700;
+        letter-spacing: -0.025em;
+        margin: 0 auto 40px;
+        max-width: 22ch;
+        text-transform: lowercase;
+      }
+      .feature__shot {
+        margin: 0 auto;
+        max-width: 320px;
+      }
+      .feature__shot video {
+        display: block;
+        width: 100%;
+        max-height: 60vh;
+        height: auto;
+        object-fit: contain;
+      }
+
+      /* Specs */
+      .product__specs {
+        max-width: 760px;
+        margin: 0 auto;
+        padding: clamp(48px, 8vh, 96px) clamp(20px, 5vw, 48px);
+      }
+      .specs__head {
+        font-size: 13px;
+        font-weight: 500;
+        text-transform: lowercase;
+        letter-spacing: 0.04em;
+        margin: 0 0 18px;
+        color: var(--ink-soft);
+      }
+      .specs {
+        font-family: 'JetBrains Mono', ui-monospace, monospace;
+        font-size: 12px;
+        border-collapse: collapse;
+        width: 100%;
+      }
+      .specs th, .specs td {
+        text-align: left;
+        padding: 12px 16px 12px 0;
+        border-top: 1px solid #ddd;
+        vertical-align: top;
+      }
+      .specs tr:last-child th, .specs tr:last-child td { border-bottom: 1px solid #ddd; }
+      .specs th {
+        font-weight: 500;
+        color: var(--ink-soft);
+        width: 140px;
+        text-transform: lowercase;
+      }
+      .specs td { font-weight: 400; }
+
+      /* About */
+      .about {
+        border-top: 1px solid var(--line);
+        padding: clamp(72px, 12vh, 140px) clamp(20px, 5vw, 64px);
+        max-width: 1200px;
+        margin: 0 auto;
+      }
+      .about__title {
+        font-size: clamp(36px, 5vw, 64px);
+        margin: 0 0 36px;
+        text-transform: lowercase;
+      }
+      .about__grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+        gap: clamp(32px, 5vw, 64px);
+      }
+      .about__body {
+        font-size: clamp(17px, 1.5vw, 22px);
+        line-height: 1.5;
+        margin: 0;
+        color: var(--ink);
+      }
+      .about__specs {
+        font-family: 'JetBrains Mono', ui-monospace, monospace;
+        font-size: 12px;
+        border-collapse: collapse;
+        width: 100%;
+        align-self: start;
+      }
+      .about__specs th, .about__specs td {
+        text-align: left;
+        padding: 8px 16px 8px 0;
+        border-top: 1px solid #ddd;
+      }
+      .about__specs tr:last-child th, .about__specs tr:last-child td { border-bottom: 1px solid #ddd; }
+      .about__specs th {
+        font-weight: 500;
+        color: var(--ink-soft);
+        width: 100px;
+      }
+
+      /* Footer */
+      .foot {
+        background: #f5f5f3;
+        border-top: 1px solid var(--line);
+        padding: clamp(56px, 8vh, 96px) clamp(20px, 5vw, 64px) clamp(28px, 4vh, 48px);
+      }
+      .foot__cols {
+        max-width: 1200px;
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 48px;
+      }
+      .foot__h {
+        font-size: 11px;
+        font-weight: 500;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: var(--ink-soft);
+        margin-bottom: 14px;
+      }
+      .foot__l {
+        display: block;
+        font-size: 13px;
+        padding: 4px 0;
+        color: var(--ink);
+      }
+      .foot__l:hover { text-decoration: underline; text-underline-offset: 3px; }
+      .foot__base {
+        max-width: 1200px;
+        margin: 56px auto 0;
+        padding-top: 24px;
+        border-top: 1px solid #ddd;
+        display: flex; justify-content: space-between;
+        font-family: 'JetBrains Mono', ui-monospace, monospace;
+        font-size: 11px;
+        color: var(--ink-soft);
+        text-transform: lowercase;
+      }
+
+      @media (max-width: 720px) {
+        .nav__links { gap: 16px; }
+        .about__grid { grid-template-columns: 1fr; }
+        .foot__cols { grid-template-columns: 1fr; gap: 32px; }
+      }
+    </style>
+  </body>
+</html>
