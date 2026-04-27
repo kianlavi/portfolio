@@ -4,10 +4,10 @@ import StyleNav from '../components/StyleNav.astro';
 import { groups, inbox, allClips, portrait } from '../lib/work';
 
 const codes: Record<string, string> = {
-  'ptwa': 'PTWA-01',
-  'ig-to-wa': 'IGW-02',
-  '3pd': 'TPD-03',
-  'bcf': 'BCF-04',
+  'ptwa': 'ptwa-01',
+  'ig-to-wa': 'igw-02',
+  '3pd': 'tpd-03',
+  'bcf': 'bcf-04',
 };
 
 const colors = ['te-orange', 'te-mint', 'te-yellow', 'te-pink'];
@@ -101,6 +101,38 @@ const colors = ['te-orange', 'te-mint', 'te-yellow', 'te-pink'];
           ))}
         </ol>
       </aside>
+    </section>
+
+    <section class="lineup">
+      <div class="lineup__head">
+        <span class="lineup__label">→ product lineup · 04 units</span>
+        <span class="lineup__rev">2025 / 26</span>
+      </div>
+      <div class="lineup__grid">
+        {groups.map((g, gi) => {
+          const tone = colors[gi % colors.length];
+          const c = g.clips[0];
+          const code = codes[g.slug];
+          const [pre, num] = code.split('-');
+          return (
+            <a class={`prod prod--${tone}`} href={`#${g.slug}`}>
+              <div class="prod__panel">
+                <div class="prod__shot">
+                  <video src={inbox(c.src)} autoplay muted loop playsinline preload="metadata"></video>
+                </div>
+              </div>
+              <div class="prod__meta">
+                <div class="prod__code">
+                  <span>{pre}-</span>
+                  <span>{num}</span>
+                </div>
+                <div class="prod__title">{g.title.toLowerCase()}</div>
+                <div class="prod__tag">{(g.kicker ?? '').toLowerCase()}</div>
+              </div>
+            </a>
+          );
+        })}
+      </div>
     </section>
 
     {groups.map((g, gi) => {
@@ -395,6 +427,101 @@ const colors = ['te-orange', 'te-mint', 'te-yellow', 'te-pink'];
         font-weight: 600;
         font-size: 16px;
         text-transform: lowercase;
+      }
+
+      /* Lineup — product overview grid */
+      .lineup {
+        max-width: 1280px;
+        margin: 32px auto 16px;
+        padding: 0 clamp(16px, 3vw, 32px);
+      }
+      .lineup__head {
+        display: flex; justify-content: space-between; align-items: baseline;
+        font-family: 'JetBrains Mono', ui-monospace, monospace;
+        font-size: 11px;
+        text-transform: uppercase;
+        letter-spacing: 0.12em;
+        color: var(--ink-soft);
+        padding-bottom: 14px;
+        margin-bottom: 24px;
+        border-bottom: 1px solid var(--line);
+      }
+      .lineup__grid {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 16px;
+      }
+      .prod {
+        display: block;
+        text-decoration: none;
+        color: var(--ink);
+      }
+      .prod:hover { text-decoration: none; }
+      .prod:hover .prod__panel { transform: translateY(-3px); }
+
+      .prod__panel {
+        border: 1px solid var(--line);
+        aspect-ratio: 5 / 4;
+        display: grid;
+        place-items: center;
+        padding: 28px;
+        overflow: hidden;
+        transition: transform 220ms cubic-bezier(0.34, 1.56, 0.64, 1);
+      }
+      .prod--te-orange .prod__panel { background: var(--te-orange); }
+      .prod--te-mint   .prod__panel { background: var(--te-mint); }
+      .prod--te-yellow .prod__panel { background: var(--te-yellow); }
+      .prod--te-pink   .prod__panel { background: var(--te-pink); }
+
+      .prod__shot {
+        max-height: 100%;
+        line-height: 0;
+      }
+      .prod__shot video {
+        display: block;
+        max-height: 220px;
+        max-width: 100%;
+        width: auto;
+        height: auto;
+      }
+
+      .prod__meta {
+        display: grid;
+        grid-template-columns: 56px 1fr auto;
+        gap: 12px;
+        align-items: start;
+        padding: 14px 2px 0;
+      }
+      .prod__code {
+        display: flex; flex-direction: column;
+        font-family: 'JetBrains Mono', ui-monospace, monospace;
+        font-size: 12px;
+        font-weight: 500;
+        color: var(--ink-soft);
+        line-height: 1.3;
+      }
+      .prod__title {
+        font-size: 15px;
+        font-weight: 700;
+        line-height: 1.2;
+        letter-spacing: -0.01em;
+        color: var(--ink);
+        text-transform: lowercase;
+      }
+      .prod__tag {
+        font-family: 'JetBrains Mono', ui-monospace, monospace;
+        font-size: 11px;
+        line-height: 1.3;
+        color: var(--ink-soft);
+        text-align: right;
+        text-transform: lowercase;
+        max-width: 14ch;
+      }
+      @media (max-width: 1000px) {
+        .lineup__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      }
+      @media (max-width: 520px) {
+        .lineup__grid { grid-template-columns: 1fr; }
       }
 
       /* Unit (project card) */
