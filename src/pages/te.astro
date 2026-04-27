@@ -1,0 +1,476 @@
+---
+import '../styles/reset.css';
+import StyleNav from '../components/StyleNav.astro';
+import { groups, inbox, allClips } from '../lib/work';
+
+const codes: Record<string, string> = {
+  'ptwa': 'PTWA-01',
+  'ig-to-wa': 'IGW-02',
+  '3pd': 'TPD-03',
+  'bcf': 'BCF-04',
+};
+
+const colors = ['te-orange', 'te-mint', 'te-yellow', 'te-pink'];
+---
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" type="image/svg+xml" href={`${import.meta.env.BASE_URL}favicon.svg`} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" />
+    <title>kian lavi — lv-01</title>
+  </head>
+  <body>
+
+    <header class="bar">
+      <div class="bar__l">
+        <span class="dot dot--on"></span>
+        <span class="bar__brand">kian lavi</span>
+        <span class="bar__sep">/</span>
+        <span class="bar__sub">product designer</span>
+      </div>
+      <div class="bar__r">
+        <span class="bar__pill">online</span>
+        <a href="mailto:kianlavi@protonmail.com" class="bar__pill bar__pill--cta">contact →</a>
+      </div>
+    </header>
+
+    <section class="hero">
+      <div class="hero__l">
+        <div class="model">
+          <span class="model__code">lv-01</span>
+          <span class="model__rev">rev. 04 / 27 / 26</span>
+        </div>
+        <h1 class="hero__title">portfolio</h1>
+        <p class="hero__sub">a small machine for showing recent work.</p>
+
+        <table class="spec">
+          <tbody>
+            <tr><th>operator</th><td>kian lavi</td></tr>
+            <tr><th>function</th><td>product designer, business messaging</td></tr>
+            <tr><th>system</th><td>meta — ctwa, ptwa, ig→wa, integrity</td></tr>
+            <tr><th>output</th><td>{groups.length} projects · {allClips.length} prototypes</td></tr>
+            <tr><th>location</th><td>brooklyn, ny</td></tr>
+            <tr><th>contact</th><td><a href="mailto:kianlavi@protonmail.com">kianlavi@protonmail.com</a></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <aside class="hero__r">
+        <ol class="legend">
+          {groups.map((g, i) => (
+            <li>
+              <span class="legend__num">{String(i + 1).padStart(2, '0')}</span>
+              <a href={`#${g.slug}`}>
+                <span class="legend__code">{codes[g.slug]}</span>
+                <span class="legend__name">{g.title.toLowerCase()}</span>
+              </a>
+            </li>
+          ))}
+        </ol>
+      </aside>
+    </section>
+
+    {groups.map((g, gi) => {
+      const code = codes[g.slug];
+      const tone = colors[gi % colors.length];
+      return (
+        <section class={`unit unit--${tone}`} id={g.slug}>
+          <div class="unit__panel">
+            <div class="unit__head">
+              <div class="unit__id">
+                <span class="unit__code">{code}</span>
+                <span class="unit__rev">{g.year}</span>
+              </div>
+              <h2 class="unit__title">{g.title.toLowerCase()}</h2>
+              <p class="unit__desc">{g.description.toLowerCase()}</p>
+            </div>
+
+            <div class="unit__diagram">
+              {g.clips.map((c, ci) => (
+                <figure class="part">
+                  <div class="part__num">{String(ci + 1).padStart(2, '0')}</div>
+                  <div class="part__media">
+                    <video src={inbox(c.src)} autoplay muted loop playsinline preload="metadata"></video>
+                  </div>
+                </figure>
+              ))}
+            </div>
+
+            <div class="unit__legend">
+              <div class="unit__legend-title">parts —</div>
+              <ol class="parts-list">
+                {g.clips.map((c, ci) => (
+                  <li>
+                    <span class="parts-list__num">{String(ci + 1).padStart(2, '0')}</span>
+                    <span class="parts-list__line"></span>
+                    <span class="parts-list__txt">{c.caption?.toLowerCase()}</span>
+                  </li>
+                ))}
+              </ol>
+            </div>
+          </div>
+
+          <table class="unit__spec">
+            <tbody>
+              <tr><th>model</th><td>{code}</td></tr>
+              <tr><th>type</th><td>{(g.kicker ?? '').toLowerCase()}</td></tr>
+              <tr><th>year</th><td>{g.year}</td></tr>
+              <tr><th>role</th><td>{(g.role ?? '').toLowerCase()}</td></tr>
+              <tr><th>parts</th><td>{g.clips.length} prototypes</td></tr>
+            </tbody>
+          </table>
+        </section>
+      );
+    })}
+
+    <footer class="end">
+      <div class="end__row">
+        <span class="end__l">lv-01 / © mmxxvi / kian lavi</span>
+        <span class="end__r">made by hand · brooklyn, ny</span>
+      </div>
+      <div class="end__big">end of operations.</div>
+    </footer>
+
+    <StyleNav current="te" />
+
+    <style>
+      :root {
+        --paper: #f4f3ee;
+        --ink: #1a1a1a;
+        --ink-soft: #555550;
+        --ink-mute: #8c8a82;
+        --line: #1a1a1a;
+        --te-orange: #ff6600;
+        --te-mint: #c8e8c0;
+        --te-yellow: #ffd400;
+        --te-pink: #ffb6c8;
+        --te-gray: #d9d9d4;
+      }
+      html, body {
+        background: var(--paper);
+        color: var(--ink);
+        font-family: 'Inter', system-ui, sans-serif;
+        font-size: 15px;
+        line-height: 1.45;
+        font-weight: 400;
+      }
+      a { color: inherit; text-decoration: none; }
+      a:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+      .dot {
+        display: inline-block;
+        width: 8px; height: 8px;
+        border-radius: 50%;
+        background: var(--ink-mute);
+      }
+      .dot--on {
+        background: #00c853;
+        box-shadow: 0 0 8px #00c853;
+      }
+
+      .bar {
+        position: sticky; top: 0; z-index: 50;
+        background: var(--paper);
+        border-bottom: 1px solid var(--line);
+        padding: 10px clamp(16px, 3vw, 32px);
+        display: flex; align-items: center; justify-content: space-between;
+        gap: 24px;
+        font-family: 'JetBrains Mono', ui-monospace, monospace;
+        font-size: 12px;
+      }
+      .bar__l, .bar__r { display: flex; align-items: center; gap: 10px; }
+      .bar__brand { font-weight: 700; }
+      .bar__sep { color: var(--ink-mute); }
+      .bar__sub { color: var(--ink-soft); }
+      .bar__pill {
+        border: 1px solid var(--line);
+        padding: 3px 10px;
+        border-radius: 999px;
+        font-size: 11px;
+        text-transform: lowercase;
+        font-weight: 500;
+      }
+      .bar__pill--cta {
+        background: var(--ink);
+        color: var(--paper);
+        border-color: var(--ink);
+      }
+      .bar__pill--cta:hover { text-decoration: none; background: var(--te-orange); border-color: var(--te-orange); }
+
+      /* Hero */
+      .hero {
+        max-width: 1280px;
+        margin: 0 auto;
+        padding: clamp(40px, 7vh, 80px) clamp(16px, 3vw, 32px);
+        display: grid;
+        grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+        gap: 48px;
+        border-bottom: 1px solid var(--line);
+      }
+      .model {
+        display: flex; align-items: center; gap: 12px;
+        font-family: 'JetBrains Mono', ui-monospace, monospace;
+        font-size: 11px;
+        text-transform: uppercase;
+        letter-spacing: 0.12em;
+        color: var(--ink-soft);
+        margin-bottom: 12px;
+      }
+      .model__code {
+        background: var(--ink);
+        color: var(--paper);
+        padding: 3px 8px;
+        font-weight: 700;
+      }
+      .hero__title {
+        font-size: clamp(48px, 7vw, 96px);
+        font-weight: 600;
+        letter-spacing: -0.035em;
+        line-height: 0.95;
+        margin: 0 0 14px;
+        text-transform: lowercase;
+      }
+      .hero__sub {
+        font-size: 17px;
+        color: var(--ink-soft);
+        margin: 0 0 36px;
+        max-width: 38ch;
+      }
+
+      .spec {
+        font-family: 'JetBrains Mono', ui-monospace, monospace;
+        font-size: 12px;
+        border-collapse: collapse;
+        width: 100%;
+        max-width: 540px;
+      }
+      .spec th, .spec td {
+        text-align: left;
+        padding: 8px 16px 8px 0;
+        border-top: 1px solid var(--line);
+        vertical-align: top;
+      }
+      .spec tr:last-child th, .spec tr:last-child td { border-bottom: 1px solid var(--line); }
+      .spec th {
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: var(--ink-soft);
+        width: 100px;
+        white-space: nowrap;
+      }
+
+      .legend {
+        list-style: none;
+        margin: 0;
+        padding: 18px;
+        border: 1px solid var(--line);
+        background: #fff;
+      }
+      .legend li {
+        display: grid;
+        grid-template-columns: 32px 1fr;
+        gap: 14px;
+        align-items: baseline;
+        padding: 10px 0;
+        border-bottom: 1px dashed var(--line);
+      }
+      .legend li:last-child { border-bottom: 0; }
+      .legend__num {
+        font-family: 'JetBrains Mono', ui-monospace, monospace;
+        font-size: 11px;
+        font-weight: 700;
+        color: var(--te-orange);
+      }
+      .legend a {
+        display: flex; flex-direction: column; gap: 2px;
+      }
+      .legend__code {
+        font-family: 'JetBrains Mono', ui-monospace, monospace;
+        font-size: 10px;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        color: var(--ink-soft);
+      }
+      .legend__name {
+        font-weight: 600;
+        font-size: 16px;
+        text-transform: lowercase;
+      }
+
+      /* Unit (project card) */
+      .unit {
+        max-width: 1280px;
+        margin: 48px auto;
+        padding: 0 clamp(16px, 3vw, 32px);
+      }
+      .unit__panel {
+        padding: clamp(28px, 4vw, 56px);
+        border: 1px solid var(--line);
+        position: relative;
+      }
+      .unit--te-orange .unit__panel { background: var(--te-orange); color: #1a1a1a; }
+      .unit--te-mint   .unit__panel { background: var(--te-mint); }
+      .unit--te-yellow .unit__panel { background: var(--te-yellow); }
+      .unit--te-pink   .unit__panel { background: var(--te-pink); }
+
+      .unit__head {
+        margin-bottom: 36px;
+        max-width: 64ch;
+      }
+      .unit__id {
+        display: flex; gap: 12px; align-items: center;
+        font-family: 'JetBrains Mono', ui-monospace, monospace;
+        font-size: 11px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.12em;
+        margin-bottom: 14px;
+      }
+      .unit__code {
+        background: #1a1a1a;
+        color: #fff;
+        padding: 4px 10px;
+      }
+      .unit__rev { color: rgba(0,0,0,0.55); }
+      .unit__title {
+        font-size: clamp(32px, 4.5vw, 56px);
+        font-weight: 600;
+        letter-spacing: -0.025em;
+        line-height: 1;
+        margin: 0 0 16px;
+        text-transform: lowercase;
+      }
+      .unit__desc {
+        font-size: clamp(15px, 1.2vw, 17px);
+        line-height: 1.5;
+        margin: 0;
+        max-width: 60ch;
+        opacity: 0.85;
+      }
+
+      .unit__diagram {
+        display: flex;
+        flex-wrap: wrap;
+        gap: clamp(20px, 2.5vw, 36px);
+        align-items: flex-start;
+        margin-bottom: 36px;
+      }
+      .part {
+        margin: 0;
+        position: relative;
+        flex: 0 1 auto;
+      }
+      .part__num {
+        position: absolute;
+        top: -10px; left: -10px;
+        z-index: 3;
+        background: #1a1a1a;
+        color: #fff;
+        font-family: 'JetBrains Mono', ui-monospace, monospace;
+        font-size: 11px;
+        font-weight: 700;
+        width: 26px; height: 26px;
+        border-radius: 50%;
+        display: grid; place-items: center;
+      }
+      .part__media {
+        background: #fff;
+        border: 1px solid #1a1a1a;
+        line-height: 0;
+      }
+      .part__media video {
+        display: block;
+        max-height: 50vh;
+        max-width: 100%;
+        width: auto;
+        height: auto;
+      }
+
+      .unit__legend {
+        border-top: 1px solid rgba(0,0,0,0.25);
+        padding-top: 20px;
+      }
+      .unit__legend-title {
+        font-family: 'JetBrains Mono', ui-monospace, monospace;
+        font-size: 11px;
+        text-transform: uppercase;
+        letter-spacing: 0.14em;
+        margin-bottom: 12px;
+        opacity: 0.7;
+      }
+      .parts-list {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: grid;
+        gap: 6px;
+      }
+      .parts-list li {
+        display: grid;
+        grid-template-columns: 28px 60px 1fr;
+        align-items: center;
+        gap: 10px;
+        font-family: 'JetBrains Mono', ui-monospace, monospace;
+        font-size: 12px;
+      }
+      .parts-list__num { font-weight: 700; }
+      .parts-list__line {
+        height: 1px;
+        background: rgba(0,0,0,0.45);
+      }
+      .parts-list__txt { color: rgba(0,0,0,0.85); }
+
+      .unit__spec {
+        margin: 18px 0 0;
+        font-family: 'JetBrains Mono', ui-monospace, monospace;
+        font-size: 11px;
+        border-collapse: collapse;
+        width: 100%;
+        background: #fff;
+      }
+      .unit__spec th, .unit__spec td {
+        text-align: left;
+        padding: 8px 14px;
+        border: 1px solid var(--line);
+      }
+      .unit__spec th {
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        color: var(--ink-soft);
+        width: 120px;
+        background: var(--paper);
+      }
+
+      .end {
+        max-width: 1280px;
+        margin: 60px auto 0;
+        padding: 24px clamp(16px, 3vw, 32px) 80px;
+        border-top: 1px solid var(--line);
+      }
+      .end__row {
+        display: flex; justify-content: space-between; gap: 24px;
+        font-family: 'JetBrains Mono', ui-monospace, monospace;
+        font-size: 11px;
+        text-transform: uppercase;
+        letter-spacing: 0.12em;
+        color: var(--ink-soft);
+        margin-bottom: 36px;
+      }
+      .end__big {
+        font-size: clamp(40px, 6vw, 80px);
+        font-weight: 600;
+        letter-spacing: -0.03em;
+        text-transform: lowercase;
+      }
+
+      @media (max-width: 800px) {
+        .hero { grid-template-columns: 1fr; }
+      }
+    </style>
+  </body>
+</html>
