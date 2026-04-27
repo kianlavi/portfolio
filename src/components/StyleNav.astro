@@ -1,14 +1,16 @@
 ---
 const { current } = Astro.props as { current: string };
+const base = import.meta.env.BASE_URL;
+const join = (p: string) => `${base}${base.endsWith('/') ? '' : '/'}${p.replace(/^\//, '')}`;
 
 const styles = [
-  { slug: '/', name: 'Apple HIG', key: 'apple' },
-  { slug: '/magazine', name: 'Editorial', key: 'magazine' },
-  { slug: '/playful', name: 'Playful', key: 'playful' },
-  { slug: '/brutal', name: 'Brutalist', key: 'brutal' },
-  { slug: '/maximal', name: 'Maximal', key: 'maximal' },
-  { slug: '/appletv', name: 'tvOS', key: 'appletv' },
-  { slug: '/studio', name: 'Studio', key: 'studio' },
+  { slug: join(''), name: 'Apple HIG', key: 'apple' },
+  { slug: join('magazine'), name: 'Editorial', key: 'magazine' },
+  { slug: join('playful'), name: 'Playful', key: 'playful' },
+  { slug: join('brutal'), name: 'Brutalist', key: 'brutal' },
+  { slug: join('maximal'), name: 'Maximal', key: 'maximal' },
+  { slug: join('appletv'), name: 'tvOS', key: 'appletv' },
+  { slug: join('studio'), name: 'Studio', key: 'studio' },
 ];
 ---
 

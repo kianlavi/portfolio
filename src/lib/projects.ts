@@ -1,5 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import { withBase } from './url';
 
 const CONTENT_DIR = path.join(process.cwd(), 'public', 'projects');
 
@@ -57,12 +58,12 @@ export function getProjects(): Project[] {
       caption: m.caption,
       alt: m.alt,
       type: m.type ?? detectType(m.src),
-      src: `/projects/${slug}/${m.src}`,
+      src: withBase(`/projects/${slug}/${m.src}`),
     }));
     return {
       slug,
       ...meta,
-      cover: meta.cover ? `/projects/${slug}/${meta.cover}` : undefined,
+      cover: meta.cover ? withBase(`/projects/${slug}/${meta.cover}`) : undefined,
       media,
     };
   });
