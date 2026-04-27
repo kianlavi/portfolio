@@ -38,24 +38,36 @@ const colors = ['te-orange', 'te-mint', 'te-yellow', 'te-pink'];
       </div>
     </header>
 
-    <section class="about">
-      <figure class="about__portrait">
-        <img src={portrait} alt="kian lavi" />
-      </figure>
-      <div class="about__copy">
-        <div class="about__label">→ about · operator</div>
-        <p class="about__bio">
-          hi, i&apos;m kian — a product designer based in brooklyn, working on
-          business messaging at meta. i lead design for click-to-whatsapp
-          discovery across profiles, ads manager, integrity, and the
-          instagram → whatsapp bridge. previously: apple, square.
-        </p>
-        <div class="about__tags">
-          <span class="about__tag">designing since 2014</span>
-          <span class="about__tag">brooklyn, ny</span>
-          <span class="about__tag">meta · since 2022</span>
+    <section class="unit unit--te-orange unit--operator" id="operator">
+      <div class="unit__panel">
+        <div class="unit__head">
+          <div class="unit__id">
+            <span class="unit__code">op-01</span>
+            <span class="unit__rev">operator</span>
+          </div>
+          <h2 class="unit__title">kian lavi</h2>
+          <p class="unit__desc">
+            product designer working on business messaging at meta —
+            click-to-whatsapp discovery across profiles, ads manager,
+            integrity, and the instagram → whatsapp bridge.
+          </p>
         </div>
+
+        <figure class="operator__shot">
+          <img src={portrait} alt="kian lavi" />
+        </figure>
       </div>
+
+      <table class="unit__spec">
+        <tbody>
+          <tr><th>model</th><td>op-01</td></tr>
+          <tr><th>function</th><td>product designer · business messaging</td></tr>
+          <tr><th>system</th><td>meta · since 2022</td></tr>
+          <tr><th>previous</th><td>apple, square</td></tr>
+          <tr><th>base</th><td>brooklyn, ny</td></tr>
+          <tr><th>contact</th><td><a href="mailto:kianlavi@protonmail.com">kianlavi@protonmail.com</a></td></tr>
+        </tbody>
+      </table>
     </section>
 
     <section class="hero">
@@ -220,58 +232,31 @@ const colors = ['te-orange', 'te-mint', 'te-yellow', 'te-pink'];
       }
       .bar__pill--cta:hover { text-decoration: none; background: var(--te-orange); border-color: var(--te-orange); }
 
-      /* About */
-      .about {
-        max-width: 1280px;
-        margin: 0 auto;
-        padding: clamp(28px, 4vw, 48px) clamp(16px, 3vw, 32px);
+      /* Operator unit — same panel pattern as project units, with portrait */
+      .unit--operator { margin-top: 32px; }
+      .unit--operator .unit__panel {
         display: grid;
-        grid-template-columns: 120px 1fr;
-        gap: clamp(20px, 3vw, 36px);
+        grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+        gap: clamp(28px, 4vw, 56px);
         align-items: center;
-        border-bottom: 1px solid var(--line);
       }
-      .about__portrait {
+      .unit--operator .unit__head { margin-bottom: 0; }
+      .operator__shot {
         margin: 0;
-        width: 120px;
-        height: 120px;
-        background: var(--te-orange);
-        overflow: hidden;
-        border: 1px solid var(--line);
+        background: #fff;
+        border: 1px solid #1a1a1a;
+        line-height: 0;
+        max-width: 280px;
+        justify-self: end;
+        width: 100%;
+        aspect-ratio: 4 / 5;
       }
-      .about__portrait img {
+      .operator__shot img {
         width: 100%; height: 100%; object-fit: cover; display: block;
       }
-      .about__label {
-        font-family: 'JetBrains Mono', ui-monospace, monospace;
-        font-size: 11px;
-        text-transform: uppercase;
-        letter-spacing: 0.12em;
-        color: var(--ink-soft);
-        margin-bottom: 10px;
-      }
-      .about__bio {
-        font-size: clamp(15px, 1.2vw, 17px);
-        line-height: 1.5;
-        color: var(--ink);
-        margin: 0 0 14px;
-        max-width: 64ch;
-      }
-      .about__tags {
-        display: flex; gap: 8px; flex-wrap: wrap;
-      }
-      .about__tag {
-        font-family: 'JetBrains Mono', ui-monospace, monospace;
-        font-size: 10px;
-        text-transform: lowercase;
-        padding: 4px 10px;
-        border: 1px solid var(--line);
-        border-radius: 999px;
-        color: var(--ink-soft);
-      }
-      @media (max-width: 640px) {
-        .about { grid-template-columns: 80px 1fr; }
-        .about__portrait { width: 80px; height: 80px; }
+      @media (max-width: 720px) {
+        .unit--operator .unit__panel { grid-template-columns: 1fr; }
+        .operator__shot { justify-self: start; max-width: 200px; }
       }
 
       /* Hero */
