@@ -17,6 +17,34 @@ export const portrait = inbox('about me.jpeg');
 
 export const groups: Group[] = [
   {
+    slug: 'ig-to-wa',
+    title: 'Instagram → WhatsApp',
+    kicker: 'Meta · Cross-app messaging',
+    year: '2025',
+    role: 'Product Designer',
+    description:
+      'Designing the bridge between a person talking to a business on instagram, and getting a follow-up on whatsapp.',
+    clips: [
+      { src: 'ig to wa - full (green).mov', caption: 'Full flow.', orientation: 'portrait' },
+      { src: 'ig to wa - ad.mov', caption: 'Ad — the entry point.', orientation: 'portrait' },
+      { src: 'ig to wa - ig.mov', caption: 'Instagram — the conversation.', orientation: 'portrait' },
+      { src: 'ig to wa - wa.mov', caption: 'WhatsApp — the follow-up.', orientation: 'portrait' },
+    ],
+  },
+  {
+    slug: 'bcf',
+    title: 'Business Conversational Feedback',
+    kicker: 'Meta · Business Messaging',
+    year: '2025',
+    role: 'Product Designer',
+    description:
+      'Bringing the feature into the chat surface itself. The Android pass and the entry from an existing chat thread.',
+    clips: [
+      { src: 'bcf - android.mov', caption: 'Android.', orientation: 'portrait' },
+      { src: 'bcf - from chats.mov', caption: 'From chats.', orientation: 'portrait' },
+    ],
+  },
+  {
     slug: 'ptwa',
     title: 'Profile to WhatsApp',
     kicker: 'Meta · Business Messaging',
@@ -30,44 +58,17 @@ export const groups: Group[] = [
     ],
   },
   {
-    slug: 'ig-to-wa',
-    title: 'Instagram → WhatsApp',
-    kicker: 'Meta · Cross-app messaging',
-    year: '2025',
+    slug: 'ayi',
+    title: 'Access Your Information',
+    kicker: 'Meta · Privacy',
+    year: '2021',
     role: 'Product Designer',
     description:
-      'Designing the bridge between an Instagram conversation and a WhatsApp follow-up. Iterations covered the XMA → summary → message-send arc on iOS, and a v2 pass on Android.',
-    clips: [
-      { src: 'ig → wa - draft 2.1 xma → summary.mov', caption: 'Draft 2.1 — XMA into summary.', orientation: 'portrait' },
-      { src: 'ig → wa - 2.2 summary → message send.mov', caption: 'Draft 2.2 — summary into message send.', orientation: 'portrait' },
-      { src: 'ig → wa, v2 android.mov', caption: 'V2 — Android pass.', orientation: 'portrait' },
-    ],
-  },
-  {
-    slug: '3pd',
-    title: 'Third-party data sharing',
-    kicker: 'Meta · Privacy & Ads',
-    year: '2025',
-    role: 'Product Designer',
-    description:
-      'A unified surface for explaining and controlling what gets shared with advertisers — across the data sharing modal, iOS, and the PC web flow.',
+      'A redesigned surface for people to see and manage the data Meta has about them — a unified flow across mobile and web.',
     clips: [
       { src: '3pd - ads data sharing modal.mp4', caption: 'Ads data sharing modal.', orientation: 'landscape' },
       { src: '3pd - ios.mp4', caption: 'iOS flow.', orientation: 'portrait' },
       { src: '3pd - pc.mp4', caption: 'Web (PC) flow.', orientation: 'landscape' },
-    ],
-  },
-  {
-    slug: 'bcf',
-    title: 'Business Chats Feature',
-    kicker: 'Meta · Business Messaging',
-    year: '2025',
-    role: 'Product Designer',
-    description:
-      'Bringing the feature into the chat surface itself. The Android pass and the entry from an existing chat thread.',
-    clips: [
-      { src: 'bcf - android.mov', caption: 'Android.', orientation: 'portrait' },
-      { src: 'bcf - from chats.mov', caption: 'From chats.', orientation: 'portrait' },
     ],
   },
 ];
